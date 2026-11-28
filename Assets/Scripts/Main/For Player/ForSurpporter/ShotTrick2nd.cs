@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ShotTrick2nd : MonoBehaviour
@@ -15,7 +16,13 @@ public class ShotTrick2nd : MonoBehaviour
     [Header("敵の設定")]
     [SerializeField] private string enemyTag = "Enemy";
 
+    [Header("サーチ設定")]
+    [SerializeField] private float searchRadius = 3f;
+    // 検索した敵を保存するList
+    public List<GameObject> enemyList = new List<GameObject>();
+
     private float timer;
+
 
     void Update()
     {
@@ -42,27 +49,44 @@ public class ShotTrick2nd : MonoBehaviour
         GameObject[] bulletPrefabs = { bulletPrefab1, bulletPrefab2, bulletPrefab3 };
 
         GameObject selectedBullet =
-            bulletPrefabs[1];//Random.Range(0, bulletPrefabs.Length)];
+            bulletPrefabs[2];//Random.Range(0, bulletPrefabs.Length)];
 
         if (selectedBullet == null)
         {
             return;
         }
 
-        // 発射地点から敵への方向を計算
-        Vector3 direction =
-            nearestEnemy.transform.position - firePoint.position;
+        if (selectedBullet == bulletPrefabs[0] || selectedBullet == bulletPrefabs[1])
+        {
+            // 発射地点から敵への方向を計算
+            Vector3 direction =
+                nearestEnemy.transform.position - firePoint.position;
 
-        // 弾の向きを敵の方向にする
-        Quaternion rotation =
-            Quaternion.LookRotation(direction);
+            // 弾の向きを敵の方向にする
+            Quaternion rotation =
+                Quaternion.LookRotation(direction);
 
-        // 弾を生成
-        Instantiate(
-           selectedBullet,
-           firePoint.position,
-           rotation
-        );
+            // 弾を生成
+            Instantiate(
+               selectedBullet,
+               firePoint.position,
+               rotation
+            );
+        }
+        else if (selectedBullet == bulletPrefabs[2])
+        {
+            SearchEnemy();
+            for (int i = 0; i < enemyList.Count; i++)
+            {
+                // 弾を生成
+                Instantiate(
+                   selectedBullet,
+                   enemyList[i].transform.position,
+                   Quaternion.identity
+                );
+            }
+
+        }
     }
 
     GameObject FindNearestEnemy()
@@ -90,5 +114,33 @@ public class ShotTrick2nd : MonoBehaviour
         }
 
         return nearestEnemy;
+    }
+
+    // 敵を検索する関数
+    public void SearchEnemy()
+    {
+        // Listを初期化
+        enemyList.Clear();
+
+        // シーン内のEnemyタグを持つオブジェクトを取得
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag(enemyTag);
+
+        // 敵を1体ずつ確認
+        foreach (GameObject enemy in enemies)
+        {
+            // プレイヤーとの距離を計算
+            float distance = Vector3.Distance(
+                transform.position,
+                enemy.transform.position
+            );
+
+            // 半径3m以内ならListに追加
+            if (distance <= searchRadius)
+            {
+                enemyList.Add(enemy);
+            }
+        }
+
+        Debug.Log("サーチした敵の数：" + enemyList.Count);
     }
 }
