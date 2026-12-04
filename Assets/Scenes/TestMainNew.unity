@@ -601,6 +601,67 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraTestMove
   player: {fileID: 2427786657449282724}
+--- !u!1 &713712631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 713712633}
+  - component: {fileID: 713712632}
+  m_Layer: 0
+  m_Name: BuffManagerObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &713712632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713712631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6725c1dd8395f074a8f086fbcfece366, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuffManager
+  buffList:
+  - {fileID: 11400000, guid: 90c77c5cfd9b7174e9a9e905a3ef0db6, type: 2}
+  - {fileID: 11400000, guid: 7d07f981648bf3e46b89ca94fa0b49c0, type: 2}
+  - {fileID: 11400000, guid: 720f461bef3a29e478b8b9a7650318d9, type: 2}
+  - {fileID: 11400000, guid: 1fdee6a496a79cc49af052d434a80191, type: 2}
+  - {fileID: 11400000, guid: 461642bae3ce8e84ea4f78c962b6c945, type: 2}
+  - {fileID: 11400000, guid: ea959dd55512af745bce1de3b512ce1c, type: 2}
+  - {fileID: 11400000, guid: ec4760f3be7fc2c46a162b3a237ad1f7, type: 2}
+  buffPanel: {fileID: 1533082933}
+  buffButtons:
+  - {fileID: 1849131555}
+  - {fileID: 1339022799}
+  - {fileID: 877680215}
+  playerEXP: {fileID: 0}
+  playerBuffStatus: {fileID: 0}
+  playerHp: {fileID: 0}
+  playerMove: {fileID: 0}
+--- !u!4 &713712633
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713712631}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 13, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &877680210
 GameObject:
   m_ObjectHideFlags: 0
@@ -613,6 +674,7 @@ GameObject:
   - component: {fileID: 877680214}
   - component: {fileID: 877680213}
   - component: {fileID: 877680212}
+  - component: {fileID: 877680215}
   m_Layer: 5
   m_Name: SerectButton3
   m_TagString: Untagged
@@ -722,6 +784,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 877680210}
   m_CullTransparentMesh: 1
+--- !u!114 &877680215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 877680210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 300018d5af9a2ac47872f613a2230874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuffButton
+  nameText: {fileID: 0}
+  descriptionText: {fileID: 1953262313}
+  button: {fileID: 877680212}
 --- !u!1001 &899162938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -887,6 +964,7 @@ GameObject:
   - component: {fileID: 1339022798}
   - component: {fileID: 1339022797}
   - component: {fileID: 1339022796}
+  - component: {fileID: 1339022799}
   m_Layer: 5
   m_Name: SerectButton2
   m_TagString: Untagged
@@ -996,6 +1074,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1339022794}
   m_CullTransparentMesh: 1
+--- !u!114 &1339022799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339022794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 300018d5af9a2ac47872f613a2230874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuffButton
+  nameText: {fileID: 0}
+  descriptionText: {fileID: 320476107}
+  button: {fileID: 1339022796}
 --- !u!1 &1413240024
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,6 +1396,7 @@ GameObject:
   - component: {fileID: 1849131554}
   - component: {fileID: 1849131553}
   - component: {fileID: 1849131552}
+  - component: {fileID: 1849131555}
   m_Layer: 5
   m_Name: SerectButton1
   m_TagString: Untagged
@@ -1412,6 +1506,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1849131550}
   m_CullTransparentMesh: 1
+--- !u!114 &1849131555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849131550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 300018d5af9a2ac47872f613a2230874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuffButton
+  nameText: {fileID: 0}
+  descriptionText: {fileID: 1482927496}
+  button: {fileID: 1849131552}
 --- !u!1 &1920949453
 GameObject:
   m_ObjectHideFlags: 0
@@ -1782,6 +1891,10 @@ PrefabInstance:
       propertyPath: chargePerSecond
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 2265911415531061759, guid: 4f2d97f46e9988049a59fde257c8b906, type: 3}
+      propertyPath: playerBuffStatus
+      value: 
+      objectReference: {fileID: 48276496176672861}
     - target: {fileID: 4856621892734108869, guid: 4f2d97f46e9988049a59fde257c8b906, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2064,6 +2177,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+--- !u!114 &48276496176672861 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 899781610958648637, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2427786657449282724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c755b36d3ba93d47b03700ecc830521, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBuffStatus
 --- !u!1 &2427786657449282724 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4331135564883177289, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
@@ -2230,3 +2354,4 @@ SceneRoots:
   - {fileID: 2448616692315287714}
   - {fileID: 8628698070470044010}
   - {fileID: 1533082937}
+  - {fileID: 713712633}

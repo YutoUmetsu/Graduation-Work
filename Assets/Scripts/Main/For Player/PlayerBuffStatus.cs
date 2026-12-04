@@ -2,187 +2,203 @@ using UnityEngine;
 
 public class PlayerBuffStatus : MonoBehaviour
 {
+    public const int MaxBuffLevel = 10;
+
     [Header("バフレベル")]
     [SerializeField] private int hpLevel = 0;
-    [SerializeField] private int attackPowerLevel = 0;
+    [SerializeField] private int damageLevel = 0;
     [SerializeField] private int moveSpeedLevel = 0;
-    [SerializeField] private int attackSpeedLevel = 0;
+    [SerializeField] private int attackCooldownLevel = 0;
     [SerializeField] private int specialCooldownLevel = 0;
     [SerializeField] private int expLevel = 0;
-    [SerializeField] private int autoRecoveryLevel = 0;
+    [SerializeField] private int regenerationLevel = 0;
 
-    private const int MaxBuffLevel = 10;
-
-    // 初期最大HP
+    // 基本値
     private const int BaseMaxHp = 100;
 
-    // 最大HP
-    private const int MaxHp = 1000;
+    private const float BaseDamageMultiplier = 1.0f;
+    private const float DamagePerLevel = 0.15f;
 
-    // 攻撃力
-    private const float BaseAttackPowerMultiplier = 1.0f;
-    private const float MaxAttackPowerMultiplier = 1.25f;
+    private const float MoveSpeedPerLevel = 0.05f;
 
-    // 移動速度
-    private const float BaseMoveSpeedMultiplier = 1.0f;
-    private const float MaxMoveSpeedMultiplier = 1.5f;
-
-    // 攻撃クールタイム短縮
-    private const float MaxAttackCooldownReduction = 1.5f;
+    private const float AttackCooldownPerLevel = 0.2f;
     private const float MinAttackCooldown = 0.5f;
 
-    // 取得経験値
-    private const float MaxExpMultiplier = 1.5f;
+    private const float BaseSpecialCooldown = 10.0f;
+    private const float SpecialCooldownPerLevel = 3.0f;
+    private const float MinSpecialCooldown = 1.0f;
 
-    // 自動回復
-    private const float AutoRecoveryInterval = 5.0f;
-    private const float MaxAutoRecoveryPercent = 0.05f;
+    private const float ExpPerLevel = 0.05f;
 
+    private const float RegenerationPerLevel = 0.005f;
+    private const float RegenerationInterval = 5.0f;
+
+    // レベル取得
     public int HpLevel => hpLevel;
-    public int AttackPowerLevel => attackPowerLevel;
+    public int DamageLevel => damageLevel;
     public int MoveSpeedLevel => moveSpeedLevel;
-    public int AttackSpeedLevel => attackSpeedLevel;
+    public int AttackCooldownLevel => attackCooldownLevel;
     public int SpecialCooldownLevel => specialCooldownLevel;
     public int ExpLevel => expLevel;
-    public int AutoRecoveryLevel => autoRecoveryLevel;
+    public int RegenerationLevel => regenerationLevel;
 
     /// <summary>
-    /// *バフのレベルを あげる
+    /// バフを取得する
     /// </summary>
-    public void IncreaseHpLevel()
+    public bool TryLevelUp(BuffType type)
     {
-        hpLevel = Mathf.Min(MaxBuffLevel, hpLevel + 1);
-    }
+        if (GetBuffLevel(type) >= MaxBuffLevel)
+            return false;
 
-    public void IncreaseAttackPowerLevel()
-    {
-        attackPowerLevel = Mathf.Min(MaxBuffLevel, attackPowerLevel + 1);
-    }
+        switch (type)
+        {
+            case BuffType.MaxHP:
+                hpLevel++;
+                break;
 
-    public void IncreaseMoveSpeedLevel()
-    {
-        moveSpeedLevel = Mathf.Min(MaxBuffLevel, moveSpeedLevel + 1);
-    }
+            case BuffType.DamageUp:
+                damageLevel++;
+                break;
 
-    public void IncreaseAttackSpeedLevel()
-    {
-        attackSpeedLevel = Mathf.Min(MaxBuffLevel, attackSpeedLevel + 1);
-    }
+            case BuffType.MoveSpeed:
+                moveSpeedLevel++;
+                break;
 
-    public void IncreaseSpecialCooldownLevel()
-    {
-        specialCooldownLevel = Mathf.Min(MaxBuffLevel, specialCooldownLevel + 1);
-    }
+            case BuffType.AttackCooldown:
+                attackCooldownLevel++;
+                break;
 
-    public void IncreaseExpLevel()
-    {
-        expLevel = Mathf.Min(MaxBuffLevel, expLevel + 1);
-    }
+            case BuffType.SpecialCooldown:
+                specialCooldownLevel++;
+                break;
 
-    public void IncreaseAutoRecoveryLevel()
-    {
-        autoRecoveryLevel = Mathf.Min(MaxBuffLevel, autoRecoveryLevel + 1);
+            case BuffType.ExpUp:
+                expLevel++;
+                break;
+
+            case BuffType.Regeneration:
+                regenerationLevel++;
+                break;
+
+            default:
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>
-    /// *げんざいの さいだいHPを かえす
+    /// バフの取得回数を返す
+    /// </summary>
+    public int GetBuffLevel(BuffType type)
+    {
+        switch (type)
+        {
+            case BuffType.MaxHP:
+                return hpLevel;
+
+            case BuffType.DamageUp:
+                return damageLevel;
+
+            case BuffType.MoveSpeed:
+                return moveSpeedLevel;
+
+            case BuffType.AttackCooldown:
+                return attackCooldownLevel;
+
+            case BuffType.SpecialCooldown:
+                return specialCooldownLevel;
+
+            case BuffType.ExpUp:
+                return expLevel;
+
+            case BuffType.Regeneration:
+                return regenerationLevel;
+        }
+
+        return 0;
+    }
+
+    /// <summary>
+    /// 最大HP
+    /// 1回につき+100
     /// </summary>
     public int GetMaxHp()
     {
-        float rate =
-            (float)hpLevel / MaxBuffLevel;
-
-        return Mathf.RoundToInt(
-            Mathf.Lerp(BaseMaxHp, MaxHp, rate)
-        );
+        return BaseMaxHp + hpLevel * 100;
     }
 
     /// <summary>
-    /// *こうげきりょくの ばいりつを かえす
+    /// 与ダメージ倍率
+    /// 1回につき+15%
     /// </summary>
-    public float GetAttackPowerMultiplier()
+    public float GetDamageMultiplier()
     {
-        float rate =
-            (float)attackPowerLevel / MaxBuffLevel;
-
-        return Mathf.Lerp(
-            BaseAttackPowerMultiplier,
-            MaxAttackPowerMultiplier,
-            rate
-        );
+        return BaseDamageMultiplier +
+               damageLevel * DamagePerLevel;
     }
 
     /// <summary>
-    /// *いどうそくどの ばいりつを かえす
+    /// 移動速度倍率
+    /// 1回につき+5%
     /// </summary>
     public float GetMoveSpeedMultiplier()
     {
-        float rate =
-            (float)moveSpeedLevel / MaxBuffLevel;
-
-        return Mathf.Lerp(
-            BaseMoveSpeedMultiplier,
-            MaxMoveSpeedMultiplier,
-            rate
-        );
+        return 1.0f + moveSpeedLevel * MoveSpeedPerLevel;
     }
 
     /// <summary>
-    /// *こうげきクールタイムの へらす じかんを かえす
+    /// 攻撃CT短縮量
     /// </summary>
     public float GetAttackCooldownReduction()
     {
-        float rate =
-            (float)attackSpeedLevel / MaxBuffLevel;
-
-        return MaxAttackCooldownReduction * rate;
+        return attackCooldownLevel * AttackCooldownPerLevel;
     }
 
     /// <summary>
-    /// *こうげきクールタイムを かえす
+    /// 短縮後の攻撃CT
     /// </summary>
     public float GetAttackCooldown(float originalCooldown)
     {
-        float cooldown =
-            originalCooldown - GetAttackCooldownReduction();
-
         return Mathf.Max(
             MinAttackCooldown,
-            cooldown
+            originalCooldown - GetAttackCooldownReduction()
         );
     }
 
     /// <summary>
-    /// *取得経験値の ばいりつを かえす
+    /// 必殺CT
+    /// 1回につき-3秒
+    /// </summary>
+    public float GetSpecialCooldown()
+    {
+        return Mathf.Max(
+            MinSpecialCooldown,
+            BaseSpecialCooldown -
+            specialCooldownLevel * SpecialCooldownPerLevel
+        );
+    }
+
+    /// <summary>
+    /// 経験値倍率
+    /// 1回につき+5%
     /// </summary>
     public float GetExpMultiplier()
     {
-        float rate =
-            (float)expLevel / MaxBuffLevel;
-
-        return Mathf.Lerp(
-            1.0f,
-            MaxExpMultiplier,
-            rate
-        );
+        return 1.0f + expLevel * ExpPerLevel;
     }
 
     /// <summary>
-    /// *自動回復の かいふくりょうを かえす
+    /// リジェネ回復割合
+    /// 1回につき最大HPの0.5%
     /// </summary>
     public float GetAutoRecoveryPercent()
     {
-        float rate =
-            (float)autoRecoveryLevel / MaxBuffLevel;
-
-        return MaxAutoRecoveryPercent * rate;
+        return regenerationLevel * RegenerationPerLevel;
     }
 
-    /// <summary>
-    /// *自動回復の かんかくを かえす
-    /// </summary>
     public float GetAutoRecoveryInterval()
     {
-        return AutoRecoveryInterval;
+        return RegenerationInterval;
     }
 }
