@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerEXP : MonoBehaviour
@@ -15,23 +16,22 @@ public class PlayerEXP : MonoBehaviour
     public int CurrentExp => currentExp;
     public int RequiredExp => requiredExp;
 
+    // レベルアップ通知
+    public event Action OnLevelUp;
+
     private void Start()
     {
         playerBuffStatus = GetComponent<PlayerBuffStatus>();
     }
 
-    /// <summary>
-    /// *EXPを かさん
-    /// </summary>
-    /// <param name="amount">もとのEXP</param>
     public void AddExp(int amount)
     {
-        // EXPバフの倍率をかける
         float expMultiplier = 1.0f;
 
         if (playerBuffStatus != null)
         {
-            expMultiplier = playerBuffStatus.GetExpMultiplier();
+            expMultiplier =
+                playerBuffStatus.GetExpMultiplier();
         }
 
         int increasedExp =
@@ -46,15 +46,15 @@ public class PlayerEXP : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// *EXPがたまったら LEVELが あがる
-    /// *あふれたEXPは つぎのレベルアップに つかえるよ
-    /// </summary>
     private void LevelUp()
     {
         level++;
 
-        // 必要EXPは小数点切り上げで1.2倍
-        requiredExp = Mathf.CeilToInt(requiredExp * 1.2f);
+        requiredExp =
+            Mathf.CeilToInt(requiredExp * 1.2f);
+
+        Debug.Log("LEVEL UP!");
+
+        OnLevelUp?.Invoke();
     }
 }
