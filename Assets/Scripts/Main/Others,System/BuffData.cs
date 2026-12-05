@@ -8,7 +8,8 @@ public enum BuffType
     AttackCooldown,
     SpecialCooldown,
     ExpUp,
-    Regeneration
+    Regeneration,
+    Object
 }
 
 [CreateAssetMenu(fileName = "NewBuff", menuName = "Game/Buff")]
@@ -22,4 +23,8 @@ public class BuffData : ScriptableObject
 
     [Header("バフの種類")]
     public BuffType buffType;
+
+    [Header("オブジェクト設定")]
+    public string objectId;
+
 }
