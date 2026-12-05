@@ -638,15 +638,23 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 461642bae3ce8e84ea4f78c962b6c945, type: 2}
   - {fileID: 11400000, guid: ea959dd55512af745bce1de3b512ce1c, type: 2}
   - {fileID: 11400000, guid: ec4760f3be7fc2c46a162b3a237ad1f7, type: 2}
+  - {fileID: 11400000, guid: 0e739a6a1a4eeb446ba3537bf567dfad, type: 2}
   buffPanel: {fileID: 1533082933}
   buffButtons:
   - {fileID: 1849131555}
   - {fileID: 1339022799}
   - {fileID: 877680215}
-  playerEXP: {fileID: 0}
-  playerBuffStatus: {fileID: 0}
-  playerHp: {fileID: 0}
-  playerMove: {fileID: 0}
+  playerEXP: {fileID: 906430035}
+  playerBuffStatus: {fileID: 48276496176672861}
+  playerHp: {fileID: 7827349388126597649}
+  playerMove: {fileID: 7827349388126597654}
+  sceneObjectUnlocks:
+  - objectId: Attack
+    targetObject: {fileID: 742932274}
+    isUnlocked: 0
+  - objectId: Attack
+    targetObject: {fileID: 1326311158}
+    isUnlocked: 0
 --- !u!4 &713712633
 Transform:
   m_ObjectHideFlags: 0
@@ -662,6 +670,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &742932274 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3413627135546025873, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &877680210
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,6 +965,11 @@ MonoBehaviour:
   MaxHp: 10000
   gameOverSceneName: GameOver
   trick1stShot: {fileID: 0}
+--- !u!1 &1326311158 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2442621908711459433, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1339022794
 GameObject:
   m_ObjectHideFlags: 0
@@ -2166,7 +2184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3186259464450472356, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4331135564883177289, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_Name
@@ -2283,6 +2301,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 351a69108f31dad4db103f1815976454, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerHp
+--- !u!114 &7827349388126597654 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7300542089843843164, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2427786657449282724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41c1e5f045aba2946bf3442c6477ab4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveTest
 --- !u!1001 &8628698070470044010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2294,6 +2323,10 @@ PrefabInstance:
     - target: {fileID: 280070060011505980, guid: 8869e8161acd4f643a2ec84a509ae8ca, type: 3}
       propertyPath: m_Name
       value: SalamanderSPATK!
+      objectReference: {fileID: 0}
+    - target: {fileID: 280070060011505980, guid: 8869e8161acd4f643a2ec84a509ae8ca, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6547819154542413980, guid: 8869e8161acd4f643a2ec84a509ae8ca, type: 3}
       propertyPath: m_LocalPosition.x

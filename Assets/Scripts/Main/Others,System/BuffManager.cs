@@ -37,6 +37,19 @@ public class BuffManager : MonoBehaviour
     // 元の時間倍率
     private float previousTimeScale = 1.0f;
 
+    [System.Serializable]
+    public class SceneObjectUnlockEntry
+    {
+        public string objectId;
+        public GameObject targetObject;
+
+        [HideInInspector]
+        public bool isUnlocked;
+    }
+
+    [SerializeField]
+    private List<SceneObjectUnlockEntry> sceneObjectUnlocks = new List<SceneObjectUnlockEntry>();
+
     private void Awake()
     {
         buffPanel.SetActive(false);
@@ -197,6 +210,18 @@ public class BuffManager : MonoBehaviour
             playerMove.RefreshMoveSpeed();
         }
 
+        //
+        if (buff.buffType == BuffType.Object)
+        {
+            if (!TryActivateRandomObjectA(buff))
+                return;
+        }
+        else
+        {
+            if (!playerBuffStatus.TryLevelUp(buff.buffType))
+                return;
+        }
+
         // 選択画面を閉じる
         buffPanel.SetActive(false);
 
@@ -221,5 +246,39 @@ public class BuffManager : MonoBehaviour
         isSelecting = false;
 
         Time.timeScale = previousTimeScale;
+    }
+
+    private bool TryActivateRandomObjectA(BuffData buff)
+    {
+        // 同じIDで、まだ解放されていないオブジェクトを取得
+        List<SceneObjectUnlockEntry> candidates =
+            sceneObjectUnlocks.FindAll(x =>
+                x.objectId == buff.objectId &&
+                x.targetObject != null &&
+                !x.isUnlocked
+            );
+
+        // 解放できるオブジェクトがない
+        if (candidates.Count == 0)
+        {
+            Debug.LogWarning("解放できるオブジェクトがありません");
+            return false;
+        }
+
+        // ランダムに1つ選ぶ
+        int index = Random.Range(0, candidates.Count);
+
+        SceneObjectUnlockEntry selected = candidates[index];
+
+        // オブジェクトを有効化
+        selected.targetObject.SetActive(true);
+
+        // 解放済みにする
+        selected.isUnlocked = true;
+
+        Debug.Log("オブジェクトを解放しました：" +
+                  selected.targetObject.name);
+
+        return true;
     }
 }
