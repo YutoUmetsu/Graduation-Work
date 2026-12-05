@@ -42,6 +42,9 @@ public class Boss_01 : MonoBehaviour
     [SerializeField]
     private int PatternIndex = 0;
 
+    [SerializeField]
+    private int MyExp;
+
     void Start()
     {
         player = FindObjectOfType<PlayerMove>();

@@ -23,6 +23,9 @@ public class Enemy_03 : MonoBehaviour
 
     private Vector3 PlayerPos;
 
+    [SerializeField]
+    private int MyExp; 
+
     void Start()
     {
         playerExp = FindObjectOfType<PlayerEXP>();
@@ -36,7 +39,7 @@ public class Enemy_03 : MonoBehaviour
         if (HP <= 0)
         {
             Debug.Log("[Enemy_03] “G‚ªŒ‚”j‚³‚ê‚Ü‚µ‚½I");
-            playerExp = FindObjectOfType<PlayerEXP>();
+            playerExp.AddExp(MyExp);
             Destroy(gameObject);
         }
 
