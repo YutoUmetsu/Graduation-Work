@@ -644,10 +644,11 @@ MonoBehaviour:
   - {fileID: 1849131555}
   - {fileID: 1339022799}
   - {fileID: 877680215}
-  playerEXP: {fileID: 906430035}
+  playerEXP: {fileID: 2750959509688041454}
   playerBuffStatus: {fileID: 48276496176672861}
   playerHp: {fileID: 7827349388126597649}
   playerMove: {fileID: 7827349388126597654}
+  damegeUpPoint: 0
   sceneObjectUnlocks:
   - objectId: Attack
     targetObject: {fileID: 742932274}
@@ -934,21 +935,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6729521701689929471, guid: 8d35f499bc858ce44bef1a680085ef0b, type: 3}
   m_PrefabInstance: {fileID: 2448616692315287714}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &906430035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 906430032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fbb2972e61fb8a4da11c44257a444b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerEXP
-  level: 1
-  currentExp: 0
-  requiredExp: 100000
 --- !u!114 &906430036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2270,9 +2256,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6729521701689929471, guid: 8d35f499bc858ce44bef1a680085ef0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 906430036}
-    - targetCorrespondingSourceObject: {fileID: 6729521701689929471, guid: 8d35f499bc858ce44bef1a680085ef0b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 906430035}
   m_SourcePrefab: {fileID: 100100000, guid: 8d35f499bc858ce44bef1a680085ef0b, type: 3}
 --- !u!4 &2599791462841781266 stripped
 Transform:

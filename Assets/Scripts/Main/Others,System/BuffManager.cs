@@ -37,6 +37,9 @@ public class BuffManager : MonoBehaviour
     // Œ³‚ÌŽžŠÔ”{—¦
     private float previousTimeScale = 1.0f;
 
+    //
+    public int damegeUpPoint;
+
     [System.Serializable]
     public class SceneObjectUnlockEntry
     {
@@ -71,6 +74,7 @@ public class BuffManager : MonoBehaviour
             playerEXP.OnLevelUp -= OnLevelUp;
             playerEXP.OnLevelUp += OnLevelUp;
         }
+        damegeUpPoint = 0;
     }
 
     private void OnDisable()
@@ -212,6 +216,7 @@ public class BuffManager : MonoBehaviour
 
         if (buff.buffType == BuffType.DamageUp)
         {
+            damegeUpPoint += 15;
         }
 
         //
