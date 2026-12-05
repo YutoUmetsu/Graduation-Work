@@ -130,3 +130,4 @@ MonoBehaviour:
   HP: 3
   AttackPow: 0
   MoveTime: 1
+  MyEXP: 5
