@@ -130,3 +130,4 @@ MonoBehaviour:
   maxHp: 10
   HP: 5
   AttackPow: 1
+  MyExp: 10
