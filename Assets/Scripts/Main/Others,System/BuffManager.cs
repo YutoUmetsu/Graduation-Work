@@ -134,6 +134,7 @@ public class BuffManager : MonoBehaviour
             }
 
             candidates.Add(buff);
+            Debug.Log(buff);
         }
 
         // æ“¾‚Å‚«‚éƒoƒt‚ª‚È‚¢ê‡
