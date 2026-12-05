@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class Enemy_02 : MonoBehaviour
 {
-    PlayerHp player;
+    PlayerMove player;
+    PlayerEXP playerEXP;
 
     private float StanTime;
 
@@ -24,9 +25,13 @@ public class Enemy_02 : MonoBehaviour
     private Vector3 PlayerPos;
     private Vector3 MyPos;
 
+    [SerializeField]
+    private int MyEXP;
+
     void Start()
     {
-        player = FindObjectOfType<PlayerHp>();
+        playerEXP = FindObjectOfType<PlayerEXP>();
+        player = FindObjectOfType<PlayerMove>();
         MyPos = transform.position;
         HP = maxHp; // 初期化
     }
@@ -37,6 +42,7 @@ public class Enemy_02 : MonoBehaviour
         if (HP <= 0)
         {
             Debug.Log("[Enemy_02] 敵が撃破されました！");
+            playerEXP.AddExp(MyEXP);
             Destroy(gameObject);
         }
 
