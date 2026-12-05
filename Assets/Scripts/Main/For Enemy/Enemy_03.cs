@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class Enemy_03 : MonoBehaviour
 {
-    PlayerHp player;
+    PlayerMove player;
+    PlayerEXP playerExp;
 
     private float StanTime;
 
@@ -24,7 +25,8 @@ public class Enemy_03 : MonoBehaviour
 
     void Start()
     {
-        player = FindObjectOfType<PlayerHp>();
+        playerExp = FindObjectOfType<PlayerEXP>();
+        player = FindObjectOfType<PlayerMove>();
         HP = maxHp; // èâä˙âª
     }
 
@@ -34,6 +36,7 @@ public class Enemy_03 : MonoBehaviour
         if (HP <= 0)
         {
             Debug.Log("[Enemy_03] ìGÇ™åÇîjÇ≥ÇÍÇ‹ÇµÇΩÅI");
+            playerExp = FindObjectOfType<PlayerEXP>();
             Destroy(gameObject);
         }
 

@@ -210,6 +210,10 @@ public class BuffManager : MonoBehaviour
             playerMove.RefreshMoveSpeed();
         }
 
+        if (buff.buffType == BuffType.DamageUp)
+        {
+        }
+
         //
         if (buff.buffType == BuffType.Object)
         {

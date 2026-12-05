@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 public class Boss_01 : MonoBehaviour
 {
-    PlayerHp player;
+    PlayerMove player;
     [SerializeField]
     private List<Material> mat;
 
@@ -44,7 +44,7 @@ public class Boss_01 : MonoBehaviour
 
     void Start()
     {
-        player = FindObjectOfType<PlayerHp>();
+        player = FindObjectOfType<PlayerMove>();
         Mes = GetComponent<MeshRenderer>();
 
     }
