@@ -220,7 +220,7 @@ public class BuffManager : MonoBehaviour
             damegeUpPoint += 15;
         }
 
-        //
+        //サポーター取得バフ
         if (buff.buffType == BuffType.Object)
         {
             if (!TryActivateRandomObjectA(buff))

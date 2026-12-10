@@ -639,6 +639,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea959dd55512af745bce1de3b512ce1c, type: 2}
   - {fileID: 11400000, guid: ec4760f3be7fc2c46a162b3a237ad1f7, type: 2}
   - {fileID: 11400000, guid: 0e739a6a1a4eeb446ba3537bf567dfad, type: 2}
+  - {fileID: 11400000, guid: f08e24c7e5e5ec348884948095f99aff, type: 2}
+  - {fileID: 11400000, guid: 5c4d407633ec34e46a84956a9fa43a85, type: 2}
   buffPanel: {fileID: 1533082933}
   buffButtons:
   - {fileID: 1849131555}
@@ -655,6 +657,15 @@ MonoBehaviour:
     isUnlocked: 0
   - objectId: Attack
     targetObject: {fileID: 1326311158}
+    isUnlocked: 0
+  - objectId: Tank
+    targetObject: {fileID: 844233712}
+    isUnlocked: 0
+  - objectId: Trick
+    targetObject: {fileID: 1804113011}
+    isUnlocked: 0
+  - objectId: Trick
+    targetObject: {fileID: 1486296749}
     isUnlocked: 0
 --- !u!4 &713712633
 Transform:
@@ -674,6 +685,11 @@ Transform:
 --- !u!1 &742932274 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3413627135546025873, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &844233712 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5257728198343921316, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
   m_PrefabInstance: {fileID: 48276496176672860}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &877680210
@@ -1284,6 +1300,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482927494}
   m_CullTransparentMesh: 1
+--- !u!1 &1486296749 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3186259464450472356, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1533082933
 GameObject:
   m_ObjectHideFlags: 0
@@ -1388,6 +1409,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1804113011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2843504600203535639, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1849131550
 GameObject:
   m_ObjectHideFlags: 0
@@ -2173,6 +2199,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3186259464450472356, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3413627135546025873, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}

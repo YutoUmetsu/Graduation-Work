@@ -1,8 +1,10 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerBuffStatus : MonoBehaviour
 {
     public const int MaxBuffLevel = 10;
+    public const int MaxSurppoter = 6;
 
     [Header("バフレベル")]
     [SerializeField] private int hpLevel = 0;
@@ -12,6 +14,7 @@ public class PlayerBuffStatus : MonoBehaviour
     [SerializeField] private int specialCooldownLevel = 0;
     [SerializeField] private int expLevel = 0;
     [SerializeField] private int regenerationLevel = 0;
+    [SerializeField] private int surppoterCount = 0;
 
     // 基本値
     private const int BaseMaxHp = 100;
@@ -41,6 +44,7 @@ public class PlayerBuffStatus : MonoBehaviour
     public int SpecialCooldownLevel => specialCooldownLevel;
     public int ExpLevel => expLevel;
     public int RegenerationLevel => regenerationLevel;
+    public int SurppoterCount => surppoterCount;
 
     /// <summary>
     /// バフを取得する
@@ -80,6 +84,12 @@ public class PlayerBuffStatus : MonoBehaviour
                 regenerationLevel++;
                 break;
 
+            case BuffType.Object:
+                if (GetBuffLevel(BuffType.Object) >= MaxSurppoter)
+                    break;
+                surppoterCount++;
+                break;
+
             default:
                 return false;
         }
@@ -114,6 +124,9 @@ public class PlayerBuffStatus : MonoBehaviour
 
             case BuffType.Regeneration:
                 return regenerationLevel;
+
+            case BuffType.Object:
+                return surppoterCount;
         }
 
         return 0;
