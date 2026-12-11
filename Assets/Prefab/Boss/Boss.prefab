@@ -129,5 +129,14 @@ MonoBehaviour:
   - {fileID: 2100000, guid: ff5e0c0ef2d1ed045975025fa35dc8e3, type: 2}
   - {fileID: 2100000, guid: 5400e23bcb0394a4f9a53c470fce6f62, type: 2}
   - {fileID: 2100000, guid: f7e77a08179c5bc49b22b8276b180271, type: 2}
-  Tentacle: {fileID: 0}
+  Tentacle: {fileID: 61866378516861372, guid: 86819b5f25dd9ac468eb6cfd35053015, type: 3}
+  Prediction: {fileID: 0}
+  AnchorObject: {fileID: 2257955854590706093, guid: 2acf6575ca0f22c438b546ae10ac1268, type: 3}
+  AnchorReverse: 0
+  CloneAnchors: []
+  RudderObject: {fileID: 2257955854590706093, guid: d8b46010b87d7d9438bce274e4df01ae, type: 3}
+  RudderReverse: 0
+  CloneRudder: []
   PatternTime: 4
+  PatternIndex: 0
+  MyExp: 0

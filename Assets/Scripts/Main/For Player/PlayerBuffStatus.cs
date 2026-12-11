@@ -173,10 +173,9 @@ public class PlayerBuffStatus : MonoBehaviour
     /// </summary>
     public float GetAttackCooldown(float originalCooldown)
     {
-        return Mathf.Max(
-            MinAttackCooldown,
-            originalCooldown - GetAttackCooldownReduction()
-        );
+        float reduction = attackCooldownLevel * 0.2f;
+
+        return Mathf.Max(0.5f, originalCooldown - reduction);
     }
 
     /// <summary>

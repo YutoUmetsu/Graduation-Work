@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7310346204289629250}
   - component: {fileID: 2399729596758436438}
   m_Layer: 0
-  m_Name: ShieldBashBullet
+  m_Name: ShieldBashBullet(Barrirb 2nd Bullet)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
