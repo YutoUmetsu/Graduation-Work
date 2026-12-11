@@ -13,13 +13,21 @@ public class ShotAttack2nd : MonoBehaviour
     [Header("“G‚ÌÝ’è")]
     [SerializeField] private string enemyTag = "Enemy";
 
+    [SerializeField]
+    private PlayerBuffStatus playerBuffStatus;
+
+    private float CurrentFireInterval =>
+        playerBuffStatus != null
+            ? playerBuffStatus.GetAttackCooldown(fireInterval)
+            : fireInterval;
+
     private float timer;
 
     void Update()
     {
         timer += Time.deltaTime;
 
-        if (timer >= fireInterval)
+        if (timer >= CurrentFireInterval)
         {
             Shoot();
             timer = 0f;

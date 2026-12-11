@@ -28,6 +28,9 @@ public class BuffManager : MonoBehaviour
     [SerializeField]
     private PlayerMove playerMove;
 
+    [SerializeField]
+    private BuffStatusUI buffStatusUI;
+
     // 選択中か
     private bool isSelecting = false;
 
@@ -201,6 +204,9 @@ public class BuffManager : MonoBehaviour
         if (!success)
             return;
 
+        // バフ所持状況UIを更新
+        buffStatusUI.UpdateBuff(buff.buffType);
+
         Debug.Log("バフ取得：" + buff.buffName);
 
         // HPバフ
@@ -226,11 +232,11 @@ public class BuffManager : MonoBehaviour
             if (!TryActivateRandomObjectA(buff))
                 return;
         }
-        else
+        /*else
         {
             if (!playerBuffStatus.TryLevelUp(buff.buffType))
                 return;
-        }
+        }*/
 
         // 選択画面を閉じる
         buffPanel.SetActive(false);

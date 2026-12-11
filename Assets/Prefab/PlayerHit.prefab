@@ -96,6 +96,56 @@ MonoBehaviour:
   bulletPrefab: {fileID: 8532406257838894216, guid: c135b4c755aea914ea5c9a2d21d74a3d, type: 3}
   firePoint: {fileID: 1775299721859951983}
   playerHP: {fileID: 9108598101525470951}
+--- !u!1 &3034464487956253799
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3265606994606848054}
+  - component: {fileID: 6415610759276334089}
+  m_Layer: 0
+  m_Name: TankSurppoter2st
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3265606994606848054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3034464487956253799}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1009558486642729748}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6415610759276334089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3034464487956253799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26ab9eac79623f046b62e9eaaf08a44b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tank2ndBulletShot
+  shieldBashPrefab: {fileID: 1469539775587099574, guid: 438e74d850204674e9b62259867fc645, type: 3}
+  firePoint: {fileID: 1009558486642729748}
+  fireInterval: 3
+  searchRange: 20
+  faceNearestEnemy: 0
+  enemyTag: Enemy
 --- !u!1 &3047870136752248996
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,6 +383,7 @@ Transform:
   m_Children:
   - {fileID: 5489574766940557450}
   - {fileID: 550974118560288481}
+  - {fileID: 3265606994606848054}
   - {fileID: 1775299721859951983}
   - {fileID: 2326488950682812077}
   - {fileID: 1347113200893493567}
@@ -533,12 +584,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuffStatus
   hpLevel: 0
-  attackPowerLevel: 0
+  damageLevel: 0
   moveSpeedLevel: 0
-  attackSpeedLevel: 0
+  attackCooldownLevel: 0
   specialCooldownLevel: 0
   expLevel: 0
-  autoRecoveryLevel: 0
+  regenerationLevel: 0
+  surppoterCount: 0
 --- !u!114 &7151242041799760499
 MonoBehaviour:
   m_ObjectHideFlags: 0

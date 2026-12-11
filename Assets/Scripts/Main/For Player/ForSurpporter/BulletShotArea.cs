@@ -14,6 +14,14 @@ public class BulletShotArea : MonoBehaviour
     [Header("“G‚ÌÝ’è")]
     [SerializeField] private string enemyTag = "Enemy";
 
+    [SerializeField]
+    private PlayerBuffStatus playerBuffStatus;
+
+    private float CurrentFireInterval =>
+        playerBuffStatus != null
+            ? playerBuffStatus.GetAttackCooldown(fireInterval)
+            : fireInterval;
+
     private float timer;
 
     void Update()

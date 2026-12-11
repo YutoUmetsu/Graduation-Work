@@ -18,6 +18,14 @@ public class ShotTrick2nd : MonoBehaviour
 
     [Header("ƒT[ƒ`İ’è")]
     [SerializeField] private float searchRadius = 3f;
+
+    [SerializeField]
+    private PlayerBuffStatus playerBuffStatus;
+
+    private float CurrentFireInterval =>
+        playerBuffStatus != null
+            ? playerBuffStatus.GetAttackCooldown(fireInterval)
+            : fireInterval;
     // ŒŸõ‚µ‚½“G‚ğ•Û‘¶‚·‚éList
     public List<GameObject> enemyList = new List<GameObject>();
 
@@ -28,7 +36,7 @@ public class ShotTrick2nd : MonoBehaviour
     {
         timer += Time.deltaTime;
 
-        if (timer >= fireInterval)
+        if (timer >= CurrentFireInterval)
         {
             Shoot();
             timer = 0f;

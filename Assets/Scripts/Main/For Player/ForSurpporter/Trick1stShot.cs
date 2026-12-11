@@ -8,6 +8,17 @@ public class Trick1stShot : MonoBehaviour
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
 
+    [SerializeField]
+    private PlayerBuffStatus playerBuffStatus;
+
+    [SerializeField]
+    private float fireInterval = 4f;
+
+    private float CurrentFireInterval =>
+        playerBuffStatus != null
+            ? playerBuffStatus.GetAttackCooldown(fireInterval)
+            : fireInterval;
+
     bool cooltimeUp;
 
     public PlayerHp playerHP;
@@ -37,8 +48,7 @@ public class Trick1stShot : MonoBehaviour
 
     IEnumerator CountCooltime()
     {
-        yield return new
-        WaitForSeconds(4f);
+        yield return new WaitForSeconds(CurrentFireInterval);
         cooltimeUp = true;
     }
 }
