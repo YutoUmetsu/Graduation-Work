@@ -144,6 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemyHP
   maxHp: 15
+  MyExp: 6
 --- !u!54 &1634616500978618703
 Rigidbody:
   m_ObjectHideFlags: 0

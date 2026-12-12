@@ -6,8 +6,15 @@ public class TestEnemyHP : MonoBehaviour
     [SerializeField] private int maxHp = 10;
     private int hp;
 
+    [SerializeField] private int MyExp = 3;
+
+
+    PlayerEXP playerExp;
+
     void Start()
     {
+
+        playerExp = FindObjectOfType<PlayerEXP>();
         hp = maxHp;
     }
 
@@ -21,6 +28,7 @@ public class TestEnemyHP : MonoBehaviour
         if (hp <= 0)
         {
             Debug.Log($"[Enemy] “G‚ªŒ‚”j‚³‚ê‚Ü‚µ‚½I");
+            playerExp.AddExp(MyExp);
             Destroy(this.gameObject);
         }
     }
