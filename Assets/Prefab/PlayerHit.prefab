@@ -102,6 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2326488950682812077}
   - component: {fileID: 6433369526751913020}
+  - component: {fileID: 3456856103038046762}
   m_Layer: 0
   m_Name: AttackSurppoter2nd
   m_TagString: Untagged
@@ -142,6 +143,20 @@ MonoBehaviour:
   searchRange: 20
   enemyTag: Enemy
   playerBuffStatus: {fileID: 0}
+--- !u!114 &3456856103038046762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2442621908711459433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 2800000, guid: f0551cf4c8dab4d43a206a140e90a90b, type: 3}
 --- !u!1 &2843504600203535639
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,6 +167,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1775299721859951983}
   - component: {fileID: 9073940162992075959}
+  - component: {fileID: 3835312051191123041}
   m_Layer: 0
   m_Name: TrickSurppoter1st
   m_TagString: Untagged
@@ -191,6 +207,20 @@ MonoBehaviour:
   playerBuffStatus: {fileID: 0}
   fireInterval: 4
   playerHP: {fileID: 9108598101525470951}
+--- !u!114 &3835312051191123041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2843504600203535639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 2800000, guid: 47cc1aee684e2c449b1a81e25e7c886d, type: 3}
 --- !u!1 &3034464487956253799
 GameObject:
   m_ObjectHideFlags: 0
@@ -201,6 +231,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3265606994606848054}
   - component: {fileID: 6415610759276334089}
+  - component: {fileID: 1086944977385106512}
   m_Layer: 0
   m_Name: TankSurppoter2st
   m_TagString: Untagged
@@ -242,6 +273,20 @@ MonoBehaviour:
   faceNearestEnemy: 0
   enemyTag: Enemy
   playerBuffStatus: {fileID: 0}
+--- !u!114 &1086944977385106512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3034464487956253799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 2800000, guid: 0caba48826a102449bb9c18b21dabc29, type: 3}
 --- !u!1 &3047870136752248996
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,6 +296,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7565960395100382188}
+  - component: {fileID: 611462677093988384}
   m_Layer: 0
   m_Name: STrickSurppoter1st
   m_TagString: Untagged
@@ -273,6 +319,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1009558486642729748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &611462677093988384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3047870136752248996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 0}
 --- !u!1 &3186259464450472356
 GameObject:
   m_ObjectHideFlags: 0
@@ -283,13 +343,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1347113200893493567}
   - component: {fileID: 3578888766636887319}
+  - component: {fileID: 5249523027491940552}
   m_Layer: 0
   m_Name: TrickSurppoter2nd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1347113200893493567
 Transform:
   m_ObjectHideFlags: 0
@@ -327,6 +388,20 @@ MonoBehaviour:
   searchRadius: 4
   playerBuffStatus: {fileID: 0}
   enemyList: []
+--- !u!114 &5249523027491940552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3186259464450472356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 2800000, guid: 48e9242c7cb58db4fb99dc8dcb06f10b, type: 3}
 --- !u!1 &3413627135546025873
 GameObject:
   m_ObjectHideFlags: 0
@@ -337,6 +412,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5489574766940557450}
   - component: {fileID: 1000680188813228310}
+  - component: {fileID: 6363657076230921724}
   m_Layer: 0
   m_Name: AttackSurpporter1st
   m_TagString: Untagged
@@ -377,6 +453,20 @@ MonoBehaviour:
   searchRange: 20
   enemyTag: Enemy
   playerBuffStatus: {fileID: 0}
+--- !u!114 &6363657076230921724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3413627135546025873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 2800000, guid: 7074794eca8a98040b7a10e88c17682b, type: 3}
 --- !u!1 &3462241265498794875
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,6 +476,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4556833918353720017}
+  - component: {fileID: 1994851905546300183}
   m_Layer: 0
   m_Name: SAttackSurppoter1st
   m_TagString: Untagged
@@ -408,6 +499,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1009558486642729748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1994851905546300183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3462241265498794875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 0}
 --- !u!1 &3852056554926096892
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,6 +522,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7941193810771662917}
+  - component: {fileID: 4769633063332813679}
   m_Layer: 0
   m_Name: STankSurppoter1st
   m_TagString: Untagged
@@ -439,6 +545,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1009558486642729748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4769633063332813679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3852056554926096892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 0}
 --- !u!1 &4331135564883177289
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,10 +600,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5489574766940557450}
+  - {fileID: 2326488950682812077}
   - {fileID: 550974118560288481}
   - {fileID: 3265606994606848054}
   - {fileID: 1775299721859951983}
-  - {fileID: 2326488950682812077}
   - {fileID: 1347113200893493567}
   - {fileID: 4556833918353720017}
   - {fileID: 7941193810771662917}
@@ -779,6 +899,7 @@ GameObject:
   m_Component:
   - component: {fileID: 550974118560288481}
   - component: {fileID: 6386527055497857051}
+  - component: {fileID: 6482376761286638227}
   m_Layer: 0
   m_Name: TankSurppoter1st
   m_TagString: Untagged
@@ -819,6 +940,20 @@ MonoBehaviour:
   searchRange: 10
   enemyTag: Enemy
   playerBuffStatus: {fileID: 0}
+--- !u!114 &6482376761286638227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5257728198343921316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
+  objectName: 
+  objectImage: {fileID: 2800000, guid: c287b02c37947ee44b0a620facbfe734, type: 3}
 --- !u!1 &6166933989443676484
 GameObject:
   m_ObjectHideFlags: 0

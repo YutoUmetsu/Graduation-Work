@@ -1,0 +1,80 @@
+
+using UnityEngine;
+using System.Collections.Generic;
+
+public class ObjectSelectionManager : MonoBehaviour
+{
+    // 現在選択されているオブジェクト
+    public static SelectableObjectData SelectedObject { get; private set; }
+
+    // 選択対象の一覧
+    private List<SelectableObjectData> objectList =
+        new List<SelectableObjectData>();
+
+    public IReadOnlyList<SelectableObjectData> ObjectList => objectList;
+
+    [Header("監視設定")]
+    [SerializeField] private float checkInterval = 0.2f;
+
+    private float timer;
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer >= checkInterval)
+        {
+            timer = 0f;
+            UpdateObjectList();
+        }
+    }
+
+    // オブジェクト一覧を更新
+    private void UpdateObjectList()
+    {
+        // 非Activeのオブジェクトも含めて検索
+        SelectableObjectData[] objects =
+            FindObjectsByType<SelectableObjectData>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
+
+        // 非Activeまたは削除されたオブジェクトを削除
+        objectList.RemoveAll(obj =>
+            obj == null || !obj.gameObject.activeInHierarchy);
+
+        // Activeになったオブジェクトを追加
+        foreach (var obj in objects)
+        {
+            if (obj.gameObject.activeInHierarchy &&
+                !objectList.Contains(obj))
+            {
+                objectList.Add(obj);
+            }
+        }
+
+        // 選択中のオブジェクトが非Activeなら選択解除
+        if (SelectedObject != null &&
+            !SelectedObject.gameObject.activeInHierarchy)
+        {
+            ClearSelection();
+        }
+    }
+
+    // オブジェクトを選択
+    public void SelectObject(SelectableObjectData obj)
+    {
+        if (obj == null || !obj.gameObject.activeInHierarchy)
+            return;
+
+        SelectedObject = obj;
+
+        Debug.Log("選択されたオブジェクト：" + obj.objectName);
+    }
+
+    // 選択解除
+    public void ClearSelection()
+    {
+        SelectedObject = null;
+    }
+}
