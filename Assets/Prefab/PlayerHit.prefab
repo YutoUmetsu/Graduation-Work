@@ -1,5 +1,97 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &992617814298481588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4548561586610661984}
+  - component: {fileID: 6266486776767873052}
+  m_Layer: 0
+  m_Name: Trick1stSPChenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4548561586610661984
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992617814298481588}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4822505966443970532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6266486776767873052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992617814298481588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66524754d6c6c7447b559e7129045265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
+  targetAllyStatus: {fileID: 7859080488839128850}
+  nextSpecialAttackPrefab: {fileID: 3021066684761793894, guid: 13000b7e05e1bac4cbbaeb28ef83f052, type: 3}
+--- !u!1 &1136753306491327708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 466112887873015867}
+  - component: {fileID: 3817815255580942506}
+  m_Layer: 0
+  m_Name: ATK1stSPChenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &466112887873015867
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136753306491327708}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4822505966443970532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3817815255580942506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136753306491327708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66524754d6c6c7447b559e7129045265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
+  targetAllyStatus: {fileID: 7859080488839128850}
+  nextSpecialAttackPrefab: {fileID: 3321074815639966609, guid: f3de0a599dcef4c42962050bda467b37, type: 3}
 --- !u!1 &2442621908711459433
 GameObject:
   m_ObjectHideFlags: 0
@@ -49,6 +141,7 @@ MonoBehaviour:
   fireInterval: 1
   searchRange: 20
   enemyTag: Enemy
+  playerBuffStatus: {fileID: 0}
 --- !u!1 &2843504600203535639
 GameObject:
   m_ObjectHideFlags: 0
@@ -95,6 +188,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Trick1stShot
   bulletPrefab: {fileID: 8532406257838894216, guid: c135b4c755aea914ea5c9a2d21d74a3d, type: 3}
   firePoint: {fileID: 1775299721859951983}
+  playerBuffStatus: {fileID: 0}
+  fireInterval: 4
   playerHP: {fileID: 9108598101525470951}
 --- !u!1 &3034464487956253799
 GameObject:
@@ -146,6 +241,7 @@ MonoBehaviour:
   searchRange: 20
   faceNearestEnemy: 0
   enemyTag: Enemy
+  playerBuffStatus: {fileID: 0}
 --- !u!1 &3047870136752248996
 GameObject:
   m_ObjectHideFlags: 0
@@ -229,6 +325,7 @@ MonoBehaviour:
   searchRange: 20
   enemyTag: Enemy
   searchRadius: 4
+  playerBuffStatus: {fileID: 0}
   enemyList: []
 --- !u!1 &3413627135546025873
 GameObject:
@@ -279,6 +376,7 @@ MonoBehaviour:
   fireInterval: 1
   searchRange: 20
   enemyTag: Enemy
+  playerBuffStatus: {fileID: 0}
 --- !u!1 &3462241265498794875
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,6 +488,7 @@ Transform:
   - {fileID: 4556833918353720017}
   - {fileID: 7941193810771662917}
   - {fileID: 7565960395100382188}
+  - {fileID: 4822505966443970532}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2768014231164683172
@@ -624,6 +723,52 @@ MonoBehaviour:
   attack2Prefab: {fileID: 0}
   attack2Cooldown: 3
   specialAttackPrefab: {fileID: 3321074815639966609, guid: f3de0a599dcef4c42962050bda467b37, type: 3}
+--- !u!1 &5123263584818123272
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5188998734267493031}
+  - component: {fileID: 4290259747953197801}
+  m_Layer: 0
+  m_Name: Tank1stSPChenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5188998734267493031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5123263584818123272}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4822505966443970532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4290259747953197801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5123263584818123272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66524754d6c6c7447b559e7129045265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
+  targetAllyStatus: {fileID: 7859080488839128850}
+  nextSpecialAttackPrefab: {fileID: 3708155036591907913, guid: ca47e95a422326a45aefb663c590df60, type: 3}
 --- !u!1 &5257728198343921316
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,3 +818,179 @@ MonoBehaviour:
   fireInterval: 5
   searchRange: 10
   enemyTag: Enemy
+  playerBuffStatus: {fileID: 0}
+--- !u!1 &6166933989443676484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 54762998087955226}
+  - component: {fileID: 7564467525544951792}
+  m_Layer: 0
+  m_Name: Tank2ndSPChenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &54762998087955226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6166933989443676484}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4822505966443970532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7564467525544951792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6166933989443676484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66524754d6c6c7447b559e7129045265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
+  targetAllyStatus: {fileID: 7859080488839128850}
+  nextSpecialAttackPrefab: {fileID: 3189465776060619300, guid: 9e390daf6484a6f419aa4299f7f57b32, type: 3}
+--- !u!1 &6657155440022418680
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 818056733701977781}
+  - component: {fileID: 1259270967184907558}
+  m_Layer: 0
+  m_Name: ATK2ndSPChenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &818056733701977781
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6657155440022418680}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4822505966443970532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1259270967184907558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6657155440022418680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66524754d6c6c7447b559e7129045265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
+  targetAllyStatus: {fileID: 7859080488839128850}
+  nextSpecialAttackPrefab: {fileID: 280070060011505980, guid: 8869e8161acd4f643a2ec84a509ae8ca, type: 3}
+--- !u!1 &6772308476771744447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4822505966443970532}
+  m_Layer: 0
+  m_Name: SPChengers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &4822505966443970532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6772308476771744447}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 466112887873015867}
+  - {fileID: 5188998734267493031}
+  - {fileID: 4548561586610661984}
+  - {fileID: 818056733701977781}
+  - {fileID: 54762998087955226}
+  - {fileID: 4193581753977253869}
+  m_Father: {fileID: 1009558486642729748}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7498324488675316316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4193581753977253869}
+  - component: {fileID: 7886016309642159565}
+  m_Layer: 0
+  m_Name: Trick2ndSPChenger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4193581753977253869
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7498324488675316316}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4822505966443970532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7886016309642159565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7498324488675316316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66524754d6c6c7447b559e7129045265, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
+  targetAllyStatus: {fileID: 7859080488839128850}
+  nextSpecialAttackPrefab: {fileID: 0}

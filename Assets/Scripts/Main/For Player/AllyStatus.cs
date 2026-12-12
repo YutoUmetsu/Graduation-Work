@@ -116,4 +116,20 @@ public class AllyStatus : MonoBehaviour
     {
         attack2Cooldown = Mathf.Max(0.5f, attack2Cooldown - amount);
     }
+
+    /// <summary>
+    /// *ひっさつわざの プレハブを へんこう
+    /// </summary>
+    /// <param name="newPrefab">あたらしい 必殺技Prefab</param>
+    public void SetSpecialAttackPrefab(GameObject newPrefab)
+    {
+        if (newPrefab == null)
+        {
+            Debug.LogWarning("[AllyStatus] 変更先の必殺技Prefabが null です。");
+            return;
+        }
+
+        specialAttackPrefab = newPrefab;
+        Debug.Log($"[AllyStatus] 必殺技Prefabを「{specialAttackPrefab.name}」に変更しました。");
+    }
 }
