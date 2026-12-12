@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6742439258877942935}
   - component: {fileID: 8792661116899507566}
   - component: {fileID: 1570268593923601725}
-  - component: {fileID: 8385011259472392111}
+  - component: {fileID: 7344676053878277104}
   - component: {fileID: 3795070256388113111}
   m_Layer: 0
   m_Name: Enemy(Test)
@@ -130,7 +130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemyMove
   speed: 3
---- !u!114 &8385011259472392111
+  Edamage: 10
+--- !u!114 &7344676053878277104
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -142,6 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dab3ab4e7e3cfb04b86dd2b55eadbbbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemyHP
+  maxHp: 10
 --- !u!54 &3795070256388113111
 Rigidbody:
   m_ObjectHideFlags: 0
