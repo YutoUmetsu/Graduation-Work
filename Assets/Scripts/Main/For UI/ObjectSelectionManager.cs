@@ -18,6 +18,12 @@ public class ObjectSelectionManager : MonoBehaviour
 
     private float timer;
 
+    private void Start()
+    {
+        UpdateObjectList();
+        SelectObject(objectList[0]);
+    }
+
     private void Update()
     {
         timer += Time.deltaTime;
