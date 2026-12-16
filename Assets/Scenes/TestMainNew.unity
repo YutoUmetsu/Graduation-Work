@@ -175,7 +175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -788,6 +788,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3412120699962296676, guid: 41065cc19e0f7a14d804f09cb629a1f2, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3510447121480516390, guid: 41065cc19e0f7a14d804f09cb629a1f2, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -819,6 +823,10 @@ PrefabInstance:
     - target: {fileID: 5243921114959964366, guid: 41065cc19e0f7a14d804f09cb629a1f2, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5243921114959964366, guid: 41065cc19e0f7a14d804f09cb629a1f2, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6398128759625575001, guid: 41065cc19e0f7a14d804f09cb629a1f2, type: 3}
       propertyPath: m_Pivot.x
@@ -1863,6 +1871,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2823884728078454021, guid: 3a9a11c1c1e802f40bf2449f3531f8ef, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4195653490196576744, guid: 3a9a11c1c1e802f40bf2449f3531f8ef, type: 3}
       propertyPath: m_SizeDelta.x
       value: 5.2999024
@@ -2259,7 +2271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4175,6 +4187,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4271255561456262284, guid: 4f2d97f46e9988049a59fde257c8b906, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4856621892734108869, guid: 4f2d97f46e9988049a59fde257c8b906, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4291,6 +4307,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 639e93b2485c7bb4991a37f8dd1f5a0d, type: 3}
+    - target: {fileID: 6866932353958234058, guid: 4f2d97f46e9988049a59fde257c8b906, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6986271995383922355, guid: 4f2d97f46e9988049a59fde257c8b906, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -789.2
