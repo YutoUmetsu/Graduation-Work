@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
+  objectName: Atk2
   objectImage: {fileID: 2800000, guid: f0551cf4c8dab4d43a206a140e90a90b, type: 3}
 --- !u!1 &2843504600203535639
 GameObject:
@@ -219,7 +219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
+  objectName: Tri1
   objectImage: {fileID: 2800000, guid: 47cc1aee684e2c449b1a81e25e7c886d, type: 3}
 --- !u!1 &3034464487956253799
 GameObject:
@@ -285,7 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
+  objectName: Tan2
   objectImage: {fileID: 2800000, guid: 0caba48826a102449bb9c18b21dabc29, type: 3}
 --- !u!1 &3047870136752248996
 GameObject:
@@ -296,7 +296,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7565960395100382188}
-  - component: {fileID: 611462677093988384}
   m_Layer: 0
   m_Name: STrickSurppoter1st
   m_TagString: Untagged
@@ -319,20 +318,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1009558486642729748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &611462677093988384
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3047870136752248996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
-  objectImage: {fileID: 0}
 --- !u!1 &3186259464450472356
 GameObject:
   m_ObjectHideFlags: 0
@@ -400,7 +385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
+  objectName: Tri2
   objectImage: {fileID: 2800000, guid: 48e9242c7cb58db4fb99dc8dcb06f10b, type: 3}
 --- !u!1 &3413627135546025873
 GameObject:
@@ -465,7 +450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
+  objectName: Atk1
   objectImage: {fileID: 2800000, guid: 7074794eca8a98040b7a10e88c17682b, type: 3}
 --- !u!1 &3462241265498794875
 GameObject:
@@ -476,7 +461,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4556833918353720017}
-  - component: {fileID: 1994851905546300183}
   m_Layer: 0
   m_Name: SAttackSurppoter1st
   m_TagString: Untagged
@@ -499,20 +483,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1009558486642729748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1994851905546300183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3462241265498794875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
-  objectImage: {fileID: 0}
 --- !u!1 &3852056554926096892
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,7 +492,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7941193810771662917}
-  - component: {fileID: 4769633063332813679}
   m_Layer: 0
   m_Name: STankSurppoter1st
   m_TagString: Untagged
@@ -545,20 +514,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1009558486642729748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4769633063332813679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3852056554926096892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
-  objectImage: {fileID: 0}
 --- !u!1 &4331135564883177289
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,6 +534,7 @@ GameObject:
   - component: {fileID: 899781610958648637}
   - component: {fileID: 7151242041799760499}
   - component: {fileID: 7859080488839128850}
+  - component: {fileID: 1656587629081212920}
   m_Layer: 0
   m_Name: PlayerHit
   m_TagString: Player
@@ -843,6 +799,32 @@ MonoBehaviour:
   attack2Prefab: {fileID: 0}
   attack2Cooldown: 3
   specialAttackPrefab: {fileID: 3321074815639966609, guid: f3de0a599dcef4c42962050bda467b37, type: 3}
+--- !u!114 &1656587629081212920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4331135564883177289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7c0d9139922a53498a767e1dbf34004, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackChanger
+  allyStatus: {fileID: 7859080488839128850}
+  specialAttackList:
+  - objectName: Atk1
+    specialAttackPrefab: {fileID: 3321074815639966609, guid: f3de0a599dcef4c42962050bda467b37, type: 3}
+  - objectName: Atk2
+    specialAttackPrefab: {fileID: 280070060011505980, guid: 8869e8161acd4f643a2ec84a509ae8ca, type: 3}
+  - objectName: Tan1
+    specialAttackPrefab: {fileID: 3708155036591907913, guid: ca47e95a422326a45aefb663c590df60, type: 3}
+  - objectName: Tan2
+    specialAttackPrefab: {fileID: 3189465776060619300, guid: 9e390daf6484a6f419aa4299f7f57b32, type: 3}
+  - objectName: Tri1
+    specialAttackPrefab: {fileID: 3021066684761793894, guid: 13000b7e05e1bac4cbbaeb28ef83f052, type: 3}
+  - objectName: Tri2
+    specialAttackPrefab: {fileID: 8046109386035117425, guid: 21ecd09a0983c304ea884458a69f8c7a, type: 3}
 --- !u!1 &5123263584818123272
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,7 +934,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec894a7a771f8a940b364faca13fa624, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
-  objectName: 
+  objectName: Tan1
   objectImage: {fileID: 2800000, guid: c287b02c37947ee44b0a620facbfe734, type: 3}
 --- !u!1 &6166933989443676484
 GameObject:
