@@ -1128,4 +1128,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpecialChanger
   targetAllyStatus: {fileID: 7859080488839128850}
-  nextSpecialAttackPrefab: {fileID: 0}
+  nextSpecialAttackPrefab: {fileID: 8046109386035117425, guid: 21ecd09a0983c304ea884458a69f8c7a, type: 3}
