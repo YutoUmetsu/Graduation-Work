@@ -1297,6 +1297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectSelectionManager
   checkInterval: 0.2
+  sphereImageSetup: {fileID: 7827349388126597656}
 --- !u!4 &717581665
 Transform:
   m_ObjectHideFlags: 0
@@ -4626,7 +4627,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1009558486642729748, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.82
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 1009558486642729748, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4660,6 +4661,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1059770234705987368, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1086944977385106512, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: objectName
       value: Tan2
@@ -4679,6 +4684,14 @@ PrefabInstance:
     - target: {fileID: 3456856103038046762, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: objectName
       value: Atk2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3815469372374728136, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: imageSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3815469372374728136, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: imageSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3835312051191123041, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: objectName
@@ -4819,6 +4832,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41c1e5f045aba2946bf3442c6477ab4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveTest
+--- !u!114 &7827349388126597656 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3815469372374728136, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+  m_PrefabInstance: {fileID: 48276496176672860}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2427786657449282724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96f2e0a469fd6f0439760ff9dc4cf20d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SphereImageSetup
 --- !u!1001 &8628698070470044010
 PrefabInstance:
   m_ObjectHideFlags: 0
