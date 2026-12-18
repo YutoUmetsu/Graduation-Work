@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -16,20 +17,11 @@ public class BuffManager : MonoBehaviour
     private BuffButton[] buffButtons = new BuffButton[3];
 
     [Header("プレイヤー")]
-    [SerializeField]
-    private PlayerEXP playerEXP;
-
-    [SerializeField]
-    private PlayerBuffStatus playerBuffStatus;
-
-    [SerializeField]
-    private PlayerHp playerHp;
-
-    [SerializeField]
-    private PlayerMove playerMove;
-
-    [SerializeField]
-    private BuffStatusUI buffStatusUI;
+    [SerializeField] private PlayerEXP playerEXP;
+    [SerializeField] private PlayerBuffStatus playerBuffStatus;
+    [SerializeField] private PlayerHp playerHp;
+    [SerializeField] private PlayerMove playerMove;
+    [SerializeField] private BuffStatusUI buffStatusUI;
 
     // 選択中か
     private bool isSelecting = false;
@@ -40,7 +32,6 @@ public class BuffManager : MonoBehaviour
     // 元の時間倍率
     private float previousTimeScale = 1.0f;
 
-    //
     public int damegeUpPoint;
 
     [System.Serializable]
@@ -53,8 +44,22 @@ public class BuffManager : MonoBehaviour
         public bool isUnlocked;
     }
 
+    [Header("解放対象オブジェクト")]
     [SerializeField]
-    private List<SceneObjectUnlockEntry> sceneObjectUnlocks = new List<SceneObjectUnlockEntry>();
+    private List<SceneObjectUnlockEntry> sceneObjectUnlocks =
+        new List<SceneObjectUnlockEntry>();
+
+    [Header("開幕選択ID")]
+    [SerializeField]
+    private string[] initialObjectIds =
+    {
+        "Attack",
+        "Tank",
+        "Trick"
+    };
+
+    // 開幕仲間選択中か
+    private bool isInitialSelecting = false;
 
     private void Awake()
     {
@@ -73,11 +78,15 @@ public class BuffManager : MonoBehaviour
     {
         if (playerEXP != null)
         {
-            // OnEnableより後に参照設定された場合にも対応
+            // OnEnableとの二重登録を防止
             playerEXP.OnLevelUp -= OnLevelUp;
             playerEXP.OnLevelUp += OnLevelUp;
         }
+
         damegeUpPoint = 0;
+
+        // 開幕の仲間選択
+        StartInitialObjectSelection();
     }
 
     private void OnDisable()
@@ -88,6 +97,10 @@ public class BuffManager : MonoBehaviour
         }
     }
 
+    // =====================================
+    // レベルアップ処理
+    // =====================================
+
     /// <summary>
     /// レベルアップしたとき
     /// </summary>
@@ -95,8 +108,8 @@ public class BuffManager : MonoBehaviour
     {
         pendingLevelUps++;
 
-        // すでに選択中なら次回分として待機
-        if (isSelecting)
+        // すでに選択中なら待機
+        if (isSelecting || isInitialSelecting)
             return;
 
         // ゲーム停止
@@ -137,7 +150,6 @@ public class BuffManager : MonoBehaviour
             }
 
             candidates.Add(buff);
-            Debug.Log(buff);
         }
 
         // 取得できるバフがない場合
@@ -145,9 +157,7 @@ public class BuffManager : MonoBehaviour
         {
             Debug.Log("取得できるバフがありません。");
 
-            // 残りのレベルアップも処理
             ShowNextSelection();
-
             return;
         }
 
@@ -158,9 +168,7 @@ public class BuffManager : MonoBehaviour
                 Random.Range(i, candidates.Count);
 
             BuffData temp = candidates[i];
-
             candidates[i] = candidates[randomIndex];
-
             candidates[randomIndex] = temp;
         }
 
@@ -221,22 +229,18 @@ public class BuffManager : MonoBehaviour
             playerMove.RefreshMoveSpeed();
         }
 
+        // 攻撃力バフ
         if (buff.buffType == BuffType.DamageUp)
         {
             damegeUpPoint += 15;
         }
 
-        //サポーター取得バフ
+        // サポーター取得バフ
         if (buff.buffType == BuffType.Object)
         {
             if (!TryActivateRandomObjectA(buff))
                 return;
         }
-        /*else
-        {
-            if (!playerBuffStatus.TryLevelUp(buff.buffType))
-                return;
-        }*/
 
         // 選択画面を閉じる
         buffPanel.SetActive(false);
@@ -264,9 +268,134 @@ public class BuffManager : MonoBehaviour
         Time.timeScale = previousTimeScale;
     }
 
+    // =====================================
+    // 開幕仲間選択処理
+    // =====================================
+
+    /// <summary>
+    /// 開幕の仲間選択
+    /// </summary>
+    private void StartInitialObjectSelection()
+    {
+        List<SceneObjectUnlockEntry> candidates = new List<SceneObjectUnlockEntry>();
+
+        // Attack、Tank、Trickからそれぞれ1体ずつ取得
+        foreach (string objectId in initialObjectIds)
+        {
+            List<SceneObjectUnlockEntry> categoryList =
+                sceneObjectUnlocks.FindAll(entry =>
+                    entry.objectId == objectId &&
+                    entry.targetObject != null &&
+                    !entry.isUnlocked &&
+                    !entry.targetObject.activeSelf
+                );
+
+            if (categoryList.Count > 0)
+            {
+                int randomIndex = Random.Range(0, categoryList.Count);
+                candidates.Add(categoryList[randomIndex]);
+            }
+            else
+            {
+                Debug.LogWarning(objectId + "に選択可能な仲間がいません。");
+            }
+        }
+
+        if (candidates.Count == 0)
+        {
+            Debug.LogWarning("初期選択できる仲間がいません。");
+            return;
+        }
+
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+
+        isInitialSelecting = true;
+
+        for (int i = 0; i < buffButtons.Length; i++)
+        {
+            if (i < candidates.Count)
+            {
+                SceneObjectUnlockEntry entry = candidates[i];
+
+                buffButtons[i].SetupObject(
+                    entry.targetObject,
+                    entry.targetObject.name,
+                    entry.objectId,
+                    selected =>
+                    {
+                        entry.targetObject.SetActive(true);
+                        entry.isUnlocked = true;
+
+                        isInitialSelecting = false;
+
+                        if (pendingLevelUps > 0)
+                        {
+                            isSelecting = true;
+                            ShowNextSelection();
+                        }
+                        else
+                        {
+                            FinishSelection();
+                        }
+                    }
+                );
+            }
+            else
+            {
+                buffButtons[i].Clear();
+            }
+        }
+
+        buffPanel.SetActive(true);
+    }
+
+    /// <summary>
+    /// 開幕の仲間を選択
+    /// </summary>
+    private void SelectInitialObject(
+        SceneObjectUnlockEntry selected)
+    {
+        if (!isInitialSelecting)
+            return;
+
+        // 選択した仲間だけ有効化
+        selected.targetObject.SetActive(true);
+
+        // 解放済みにする
+        selected.isUnlocked = true;
+
+        Debug.Log(
+            "開幕仲間を選択：" +
+            selected.targetObject.name
+        );
+
+        isInitialSelecting = false;
+
+        buffPanel.SetActive(false);
+
+        // 選択中にレベルアップしていた場合
+        if (pendingLevelUps > 0)
+        {
+            isSelecting = true;
+            ShowNextSelection();
+            return;
+        }
+
+        // ゲーム再開
+        Time.timeScale = previousTimeScale;
+    }
+
+    // =====================================
+    // レベルアップ時の仲間取得処理
+    // =====================================
+
+    /// <summary>
+    /// 仲間取得バフ
+    /// </summary>
     private bool TryActivateRandomObjectA(BuffData buff)
     {
-        // 同じIDで、まだ解放されていないオブジェクトを取得
+        // 同じIDで、まだ解放されていない仲間を取得
         List<SceneObjectUnlockEntry> candidates =
             sceneObjectUnlocks.FindAll(x =>
                 x.objectId == buff.objectId &&
@@ -274,10 +403,12 @@ public class BuffManager : MonoBehaviour
                 !x.isUnlocked
             );
 
-        // 解放できるオブジェクトがない
+        // 解放できる仲間がない場合
         if (candidates.Count == 0)
         {
-            Debug.LogWarning("解放できるオブジェクトがありません");
+            Debug.LogWarning(
+                "解放できるオブジェクトがありません"
+            );
             return false;
         }
 
@@ -286,14 +417,16 @@ public class BuffManager : MonoBehaviour
 
         SceneObjectUnlockEntry selected = candidates[index];
 
-        // オブジェクトを有効化
+        // 仲間を有効化
         selected.targetObject.SetActive(true);
 
         // 解放済みにする
         selected.isUnlocked = true;
 
-        Debug.Log("オブジェクトを解放しました：" +
-                  selected.targetObject.name);
+        Debug.Log(
+            "オブジェクトを解放しました：" +
+            selected.targetObject.name
+        );
 
         return true;
     }
