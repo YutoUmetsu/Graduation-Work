@@ -24,7 +24,15 @@ public class ObjectSelectionManager : MonoBehaviour
     private void Start()
     {
         UpdateObjectList();
-        SelectObject(objectList[0]);
+
+        if (objectList.Count > 0)
+        {
+            SelectObject(objectList[0]);
+        }
+        else
+        {
+            Debug.LogWarning("選択可能なオブジェクトがありません。");
+        }
     }
 
     private void Update()
@@ -68,6 +76,11 @@ public class ObjectSelectionManager : MonoBehaviour
             !SelectedObject.gameObject.activeInHierarchy)
         {
             ClearSelection();
+        }
+        // 選択されていない場合、Activeになったオブジェクトを選択
+        if (SelectedObject == null && objectList.Count > 0)
+        {
+            SelectObject(objectList[0]);
         }
     }
 

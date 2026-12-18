@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -15,6 +16,9 @@ public class BuffButton : MonoBehaviour
     private BuffData currentBuff;
     private Action<BuffData> onSelected;
 
+    private GameObject currentObject;
+    private Action<GameObject> onObjectSelected;
+
     private void Awake()
     {
         button.onClick.AddListener(SelectBuff);
@@ -30,26 +34,60 @@ public class BuffButton : MonoBehaviour
         currentBuff = buff;
         onSelected = callback;
 
+        currentObject = null;
+        onObjectSelected = null;
+
         nameText.text = buff.buffName;
         descriptionText.text = buff.description;
 
         button.interactable = true;
     }
 
-    private void SelectBuff()
+    /// <summary>
+    /// 仲間情報を設定
+    /// </summary>
+    public void SetupObject(
+        GameObject target,
+        string objectName,
+        string description,
+        Action<GameObject> callback)
     {
-        if (currentBuff == null)
-            return;
+        currentBuff = null;
+        onSelected = null;
 
-        button.interactable = false;
+        currentObject = target;
+        onObjectSelected = callback;
 
-        onSelected?.Invoke(currentBuff);
+        nameText.text = objectName;
+        descriptionText.text = description;
+
+        button.interactable = true;
     }
 
+    private void SelectBuff()
+    {
+        button.interactable = false;
+
+        if (currentBuff != null)
+        {
+            onSelected?.Invoke(currentBuff);
+        }
+        else if (currentObject != null)
+        {
+            onObjectSelected?.Invoke(currentObject);
+        }
+    }
+
+    /// <summary>
+    /// ボタンをクリア
+    /// </summary>
     public void Clear()
     {
         currentBuff = null;
         onSelected = null;
+
+        currentObject = null;
+        onObjectSelected = null;
 
         button.interactable = false;
     }
