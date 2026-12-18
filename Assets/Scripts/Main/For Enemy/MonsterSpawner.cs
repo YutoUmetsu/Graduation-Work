@@ -109,7 +109,11 @@ public class MonsterSpawner : MonoBehaviour
     public void SpawnBoss()
     {
         if (bossPrefab == null || player == null)
+        {
+            spawnInterval = Mathf.Max(minSpawnInterval, spawnInterval * bossSpawnIntervalMultiplier);
+
             return;
+        }
 
         Vector3 spawnPosition = GetSpawnPositionAroundPlayer();
         Instantiate(bossPrefab, spawnPosition, Quaternion.identity);

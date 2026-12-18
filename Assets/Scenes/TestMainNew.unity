@@ -3221,7 +3221,7 @@ MonoBehaviour:
   - {fileID: 237735274836170981, guid: 204838d16164fab4a84882111c3fc691, type: 3}
   - {fileID: 8194951145269738794, guid: e03ff0e0b2a07114e8b201fb08c834d7, type: 3}
   normalSpawnsForMiddleBoss: 50
-  bossPrefab: {fileID: 5362256755991469528, guid: 6d3f4589e00e4fa47bba3c270f002344, type: 3}
+  bossPrefab: {fileID: 0}
   middleBossSpawnsForBoss: 5
   bossSpawnIntervalMultiplier: 0.7
   minSpawnInterval: 0.2
