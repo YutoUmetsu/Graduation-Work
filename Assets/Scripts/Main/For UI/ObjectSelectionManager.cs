@@ -18,6 +18,9 @@ public class ObjectSelectionManager : MonoBehaviour
 
     private float timer;
 
+    [SerializeField]
+    private SphereImageSetup sphereImageSetup;
+
     private void Start()
     {
         UpdateObjectList();
@@ -32,6 +35,7 @@ public class ObjectSelectionManager : MonoBehaviour
         {
             timer = 0f;
             UpdateObjectList();
+            sphereImageSetup.SetImage();
         }
     }
 
