@@ -2164,6 +2164,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008636327}
   m_CullTransparentMesh: 1
+--- !u!1 &1008840726
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1008840728}
+  - component: {fileID: 1008840727}
+  m_Layer: 0
+  m_Name: MonsterPowerUpTimerObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1008840727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008840726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16e583b9a37a56b4cadd6d79668b63a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDifficultyManager
+  upgradeInterval: 90
+  enemyStatMultiplier: 1.5
+  spawnIntervalMultiplier: 0.7
+  monsterSpawner: {fileID: 1413240025}
+--- !u!4 &1008840728
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008840726}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1241.252, y: 0, z: 9877.516}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1035715148
 GameObject:
   m_ObjectHideFlags: 0
@@ -3223,7 +3271,6 @@ MonoBehaviour:
   normalSpawnsForMiddleBoss: 50
   bossPrefab: {fileID: 0}
   middleBossSpawnsForBoss: 5
-  bossSpawnIntervalMultiplier: 0.7
   minSpawnInterval: 0.2
   maxNormalMonsters: 150
 --- !u!4 &1413240026
@@ -5170,3 +5217,4 @@ SceneRoots:
   - {fileID: 1211805737}
   - {fileID: 1302739833}
   - {fileID: 717581665}
+  - {fileID: 1008840728}

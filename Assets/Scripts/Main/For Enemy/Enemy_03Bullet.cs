@@ -2,25 +2,55 @@ using UnityEngine;
 
 public class Enemy_03Bullet : MonoBehaviour
 {
-    [SerializeField]
-    private int AttackPow;
-    void Start()
+    [SerializeField] private int AttackPow;
+
+    private int baseAttackPow;
+    private bool isInitialized;
+
+    private void Start()
     {
+        // ‰ŠúUŒ‚—Í‚ğ•Û‘¶
+        baseAttackPow = AttackPow;
+        isInitialized = true;
+
+        // Œ»İ‚Ì“ïˆÕ“x‚ğ“K—p
+        UpgradeDifficulty(
+            EnemyDifficultyManager.StatMultiplier
+        );
+
         Destroy(gameObject, 5f);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        transform.position += transform.forward * Time.deltaTime * 2;
+        transform.position +=
+            transform.forward * Time.deltaTime * 2;
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<PlayerHp>().TakeDamage(AttackPow,gameObject);
-            //Player‚É“Å‚ğ—^‚¦‚éˆ—
+            PlayerHp playerHp =
+                other.gameObject.GetComponent<PlayerHp>();
+
+            if (playerHp != null)
+            {
+                playerHp.TakeDamage(AttackPow, gameObject);
+
+                // Player‚É“Å‚ğ—^‚¦‚éˆ—
+            }
         }
+    }
+
+    // “ïˆÕ“x‚É‚æ‚é’e‚ÌUŒ‚—Í‹­‰»
+    public void UpgradeDifficulty(float multiplier)
+    {
+        if (!isInitialized)
+            return;
+
+        AttackPow = Mathf.CeilToInt(
+            baseAttackPow * multiplier
+        );
     }
 }

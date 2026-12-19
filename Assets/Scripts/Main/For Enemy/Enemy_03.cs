@@ -2,79 +2,139 @@ using UnityEngine;
 
 public class Enemy_03 : MonoBehaviour
 {
-    PlayerMove player;
-    PlayerEXP playerExp;
+    private PlayerMove player;
+    private PlayerEXP playerExp;
+    private MonsterSpawner monsterSpawner;
 
     private float StanTime;
 
-    [SerializeField]
-    private GameObject Bullet;
+    [SerializeField] private GameObject Bullet;
 
-    [SerializeField]
-    private float AttackChargeTime = 3;
+    [SerializeField] private float AttackChargeTime = 3;
     private float AttackChargeCount = 0;
 
     [Header("HP設定")]
     [SerializeField] private int maxHp = 10;
-    public int HP; // 外部やインスペクター確認用
+    public int HP;
 
-    [SerializeField]
-    private int AttackPow = 1;
+    [SerializeField] private int AttackPow = 1;
 
-    private Vector3 PlayerPos;
+    [SerializeField] private int MyExp;
 
-    [SerializeField]
-    private int MyExp; 
+    [Header("ボス判定")]
+    [SerializeField] private bool isBossOrHigher = false;
 
-    void Start()
+    private bool isDead;
+    private bool isInitialized;
+
+    private int baseMaxHp;
+    private int baseAttackPow;
+
+    private void Start()
     {
-        playerExp = FindObjectOfType<PlayerEXP>();
-        player = FindObjectOfType<PlayerMove>();
-        HP = maxHp; // 初期化
+        playerExp =
+            FindFirstObjectByType<PlayerEXP>();
+
+        player =
+            FindFirstObjectByType<PlayerMove>();
+
+        monsterSpawner =
+            FindFirstObjectByType<MonsterSpawner>();
+
+        // 初期ステータスを保存
+        baseMaxHp = maxHp;
+        baseAttackPow = AttackPow;
+
+        HP = maxHp;
+        isInitialized = true;
+
+        // 現在の難易度を適用
+        UpgradeDifficulty(
+            EnemyDifficultyManager.StatMultiplier
+        );
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (HP <= 0)
         {
-            Debug.Log("[Enemy_03] 敵が撃破されました！");
-            playerExp.AddExp(MyExp);
-            Destroy(gameObject);
+            Die();
+            return;
         }
 
-        if (player != null)
+        if (StanTime > 0)
         {
-            transform.LookAt(player.transform.position);
+            StanTime -= Time.deltaTime;
+            return;
+        }
 
-            if (Vector3.Distance(player.transform.position, transform.position) > 3)
+        if (player == null)
+            return;
+
+        transform.LookAt(player.transform.position);
+
+        if (Vector3.Distance(
+            player.transform.position,
+            transform.position) > 3)
+        {
+            transform.position +=
+                transform.forward * Time.deltaTime;
+        }
+        else
+        {
+            if (AttackChargeCount > 0)
             {
-                transform.position += transform.forward * Time.deltaTime;
+                AttackChargeCount -= Time.deltaTime;
             }
             else
             {
-                if (AttackChargeCount > 0)
+                AttackChargeCount = AttackChargeTime;
+
+                if (Bullet != null)
                 {
-                    AttackChargeCount -= Time.deltaTime;
-                }
-                else
-                {
-                    AttackChargeCount = AttackChargeTime;
-                    if (Bullet != null)
-                    {
-                        Instantiate(Bullet, transform.position, transform.rotation);
-                    }
+                    Instantiate(
+                        Bullet,
+                        transform.position,
+                        transform.rotation
+                    );
                 }
             }
         }
+    }
+
+    private void Die()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        Debug.Log("[Enemy_03] 敵が撃破されました！");
+
+        if (playerExp != null)
+        {
+            playerExp.AddExp(MyExp);
+        }
+
+        if (!isBossOrHigher && monsterSpawner != null)
+        {
+            monsterSpawner.DecreaseNormalMonsterCount();
+        }
+
+        Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<PlayerHp>().TakeDamage(AttackPow, gameObject);
-            //Playerに毒を与える処理
+            PlayerHp playerHp =
+                collision.gameObject.GetComponent<PlayerHp>();
+
+            if (playerHp != null)
+            {
+                playerHp.TakeDamage(AttackPow, gameObject);
+            }
         }
         else if (collision.gameObject.CompareTag("Bullet"))
         {
@@ -90,42 +150,73 @@ public class Enemy_03 : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 弾が当たったときの共通ダメージ処理
-    /// </summary>
     private void ProcessHit(GameObject bulletObject)
     {
-        ProjectileDamage projectile = bulletObject.GetComponent<ProjectileDamage>();
-        int damage = 0;
+        if (isDead)
+            return;
+
+        ProjectileDamage projectile =
+            bulletObject.GetComponent<ProjectileDamage>();
+
+        int damage;
 
         if (projectile != null)
         {
-            if (projectile.CanDamage(this.gameObject))
-            {
-                damage = projectile.GetDamage();
-                HP -= damage;
-                Debug.Log($"[Enemy_03 Hit] 弾から {damage} のダメージ！ 残りHP: {HP}");
-            }
+            if (!projectile.CanDamage(gameObject))
+                return;
+
+            damage = projectile.GetDamage();
         }
         else
         {
             damage = 5;
-            HP -= damage;
-            Debug.Log($"[Enemy_03 Hit] フォールバック {damage} ダメージ！ 残りHP: {HP}");
         }
+
+        HP -= damage;
+
+        Debug.Log(
+            $"[Enemy_03] {damage}ダメージ！ 残りHP: {HP}"
+        );
     }
 
-    /// <summary>
-    /// 外部（必殺技や他のスキル）から直接ダメージを与える共通メソッド
-    /// </summary>
     public void TakeDamage(int damage)
     {
+        if (isDead)
+            return;
+
         HP -= damage;
-        Debug.Log($"[Enemy_03 External Damage] 外部から {damage} のダメージ！ 残りHP: {HP}");
+
+        Debug.Log(
+            $"[Enemy_03 External Damage] " +
+            $"{damage}ダメージ！ 残りHP: {HP}"
+        );
     }
 
     public void EnemyStan(float num)
     {
         StanTime = num;
+    }
+
+    // 難易度によるHP・攻撃力強化
+    public void UpgradeDifficulty(float multiplier)
+    {
+        if (!isInitialized || isDead || HP <= 0)
+            return;
+
+        float hpRate = (float)HP / Mathf.Max(1, maxHp);
+
+        maxHp = Mathf.CeilToInt(
+            baseMaxHp * multiplier
+        );
+
+        HP = Mathf.Clamp(
+            Mathf.CeilToInt(maxHp * hpRate),
+            0,
+            maxHp
+        );
+
+        AttackPow = Mathf.CeilToInt(
+            baseAttackPow * multiplier
+        );
     }
 }
