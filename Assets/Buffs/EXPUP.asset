@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: EXPUP
   m_EditorClassIdentifier: Assembly-CSharp::BuffData
   buffName: "\u7372\u5F97\u7D4C\u9A13\u5024\u5897\u52A0"
-  description: "\u7372\u5F97\u3059\u308B\u7D4C\u9A13\u5024\u306E\u91CF\u30921\u3064\u306B\u3064\u304D+5%\u3059\u308B"
+  description: "\u7372\u5F97\u7D4C\u9A13\u5024\u91CF\u3092\n1\u3064\u306B\u3064\u304D+5%\u3059\u308B"
   buffType: 5
+  objectId: 

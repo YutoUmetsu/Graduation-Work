@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: MaxHP
   m_EditorClassIdentifier: Assembly-CSharp::BuffData
   buffName: "\u6700\u5927HP+"
-  description: "\u6700\u5927HP\u30921\u3064\u306B\u3064\u304D\uFF0B100\u3059\u308B"
+  description: "\u6700\u5927HP\u3092\n1\u3064\u306B\u3064\u304D\uFF0B100\u3059\u308B\n"
   buffType: 0
+  objectId: 

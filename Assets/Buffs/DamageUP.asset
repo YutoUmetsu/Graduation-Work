@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: DamageUP
   m_EditorClassIdentifier: Assembly-CSharp::BuffData
   buffName: "\u4E0E\u30C0\u30E1\u30FC\u30B8\u4E0A\u6607"
-  description: "\u4E0E\u30C0\u30E1\u30FC\u30B8\u30921\u3064\u306B\u3064\u304D+15%\u3059\u308B"
+  description: "\u4E0E\u30C0\u30E1\u30FC\u30B8\u3092\n1\u3064\u306B\u3064\u304D+15%\u3059\u308B"
   buffType: 1
+  objectId: 

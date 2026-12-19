@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: TrickSurppoterUnlock
   m_EditorClassIdentifier: Assembly-CSharp::BuffData
   buffName: "\u30AD\u30E3\u30E9\u89E3\u653E\uFF08\u30C8\u30EA\u30C3\u30AF\uFF09"
-  description: "\u30C8\u30EA\u30C3\u30AF\u30BF\u30A4\u30D7\u306E\u30AD\u30E3\u30E9\u304C\u30E9\u30F3\u30C0\u30E0\u3067\u89E3\u653E\u3002"
+  description: "\u30C8\u30EA\u30C3\u30AF\u30BF\u30A4\u30D7\u306E\u30AD\u30E3\u30E9\u304C\n\u30E9\u30F3\u30C0\u30E0\u3067\n\u89E3\u653E\u3002"
   buffType: 7
   objectId: Trick

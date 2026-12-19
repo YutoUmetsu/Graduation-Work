@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: HoT
   m_EditorClassIdentifier: Assembly-CSharp::BuffData
   buffName: "\u6301\u7D9A\u56DE\u5FA9+"
-  description: "\u6301\u7D9A\u56DE\u5FA9\u958B\u653E 1\u3064\u306B\u3064\u304D\u56DE\u5FA9\u91CF+\u6700\u5927HP\u306E5%"
+  description: "\u6301\u7D9A\u56DE\u5FA9\u958B\u653E 1\u3064\u306B\u3064\u304D\n\u56DE\u5FA9\u91CF\n+\u6700\u5927HP\u306E5%\u5206"
   buffType: 6
   objectId: 
