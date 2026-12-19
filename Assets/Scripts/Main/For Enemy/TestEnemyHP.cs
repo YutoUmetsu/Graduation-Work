@@ -8,29 +8,63 @@ public class TestEnemyHP : MonoBehaviour
 
     [SerializeField] private int MyExp = 3;
 
+    [Header("ボス判定")]
+    [SerializeField] private bool isBossOrHigher = false;
 
-    PlayerEXP playerExp;
+    private PlayerEXP playerExp;
+    private MonsterSpawner monsterSpawner;
 
-    void Start()
+    private bool isDead;
+    private bool isInitialized;
+
+    private int baseMaxHp;
+
+    private void Start()
     {
+        playerExp =
+            FindFirstObjectByType<PlayerEXP>();
 
-        playerExp = FindObjectOfType<PlayerEXP>();
+        monsterSpawner =
+            FindFirstObjectByType<MonsterSpawner>();
+
+        // 初期最大HPを保存
+        baseMaxHp = maxHp;
+
         hp = maxHp;
+        isInitialized = true;
+
+        // 現在の難易度を適用
+        UpgradeDifficulty(
+            EnemyDifficultyManager.StatMultiplier
+        );
     }
 
-    void Update()
+    private void Update()
     {
         HpCheck();
     }
 
-    void HpCheck()
+    private void HpCheck()
     {
-        if (hp <= 0)
+        if (hp > 0 || isDead)
+            return;
+
+        isDead = true;
+
+        Debug.Log("[Enemy] 敵が撃破されました！");
+
+        if (playerExp != null)
         {
-            Debug.Log($"[Enemy] 敵が撃破されました！");
             playerExp.AddExp(MyExp);
-            Destroy(this.gameObject);
         }
+
+        // 中ボス以上は雑魚数に含めない
+        if (!isBossOrHigher && monsterSpawner != null)
+        {
+            monsterSpawner.DecreaseNormalMonsterCount();
+        }
+
+        Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -49,39 +83,67 @@ public class TestEnemyHP : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 弾が当たったときの共通ダメージ処理
-    /// </summary>
     private void ProcessHit(GameObject bulletObject)
     {
-        ProjectileDamage projectile = bulletObject.GetComponent<ProjectileDamage>();
-        int damage = 0;
+        if (isDead)
+            return;
+
+        ProjectileDamage projectile =
+            bulletObject.GetComponent<ProjectileDamage>();
+
+        int damage;
 
         if (projectile != null)
         {
-            // まだこの弾からダメージを受けていない場合のみ処理する（1ヒット固定）
-            if (projectile.CanDamage(this.gameObject))
-            {
-                damage = projectile.GetDamage();
-                hp -= damage;
-                Debug.Log($"[Hit - Component] 弾から {damage} のダメージを受けました！ 残りHP: {hp}");
-            }
+            if (!projectile.CanDamage(gameObject))
+                return;
+
+            damage = projectile.GetDamage();
         }
         else
         {
-            // コンポーネントがついていない場合のフォールバック
             damage = 5;
-            hp -= damage;
-            Debug.Log($"[Hit - Fallback] コンポーネントなしのためフォールバックの {damage} ダメージを受けました！ 残りHP: {hp}");
         }
+
+        hp -= damage;
+
+        Debug.Log(
+            $"[Enemy] {damage}ダメージ！ 残りHP: {hp}"
+        );
     }
 
-    /// <summary>
-    /// 外部から直接ダメージを与えるための共通メソッド
-    /// </summary>
     public void TakeDamage(int damage)
     {
+        if (isDead)
+            return;
+
         hp -= damage;
-        Debug.Log($"[External Damage] 外部から {damage} のダメージを受けました！ 残りHP: {hp}");
+
+        Debug.Log(
+            $"[Enemy External Damage] " +
+            $"{damage}ダメージ！ 残りHP: {hp}"
+        );
+    }
+
+    // 難易度によるHP強化
+    public void UpgradeDifficulty(float multiplier)
+    {
+        if (!isInitialized || isDead || hp <= 0)
+            return;
+
+        // 現在のHP割合を保存
+        float hpRate = (float)hp / Mathf.Max(1, maxHp);
+
+        // 初期最大HPから強化後の最大HPを計算
+        maxHp = Mathf.CeilToInt(
+            baseMaxHp * multiplier
+        );
+
+        // HP割合を維持
+        hp = Mathf.Clamp(
+            Mathf.CeilToInt(maxHp * hpRate),
+            0,
+            maxHp
+        );
     }
 }
