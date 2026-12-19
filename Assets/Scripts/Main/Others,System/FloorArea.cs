@@ -1,35 +1,42 @@
 
 using UnityEngine;
 
-public class FloorArea : MonoBehaviour
+public class PlayerFloorLoop : MonoBehaviour
 {
-    [Header("戻す対象")]
-    [SerializeField] private Transform target;
-
-    [Header("戻す位置")]
-    [SerializeField] private Transform returnPosition;
+    [Header("プレイヤー")]
+    [SerializeField] private Transform player;
 
     [Header("床の範囲")]
-    [SerializeField]
-    private Vector2 floorSize =
-        new Vector2(20f, 20f);
+    [SerializeField] private float floorWidth = 20f;
+    [SerializeField] private float floorDepth = 20f;
 
     void Update()
     {
-        CheckArea();
-    }
-
-    void CheckArea()
-    {
         Vector3 localPos =
-            transform.InverseTransformPoint(target.position);
+            transform.InverseTransformPoint(player.position);
 
-        // 床の範囲外か判定
-        if (Mathf.Abs(localPos.x) > floorSize.x / 2f ||
-            Mathf.Abs(localPos.z) > floorSize.y / 2f)
+        // X方向のループ
+        if (localPos.x > floorWidth / 2f)
         {
-            // 指定位置に戻す
-            target.position = new Vector3(returnPosition.position.x,returnPosition.position.y + 0.5f,returnPosition.position.z);
+            localPos.x -= floorWidth;
         }
+        else if (localPos.x < -floorWidth / 2f)
+        {
+            localPos.x += floorWidth;
+        }
+
+        // Z方向のループ
+        if (localPos.z > floorDepth / 2f)
+        {
+            localPos.z -= floorDepth;
+        }
+        else if (localPos.z < -floorDepth / 2f)
+        {
+            localPos.z += floorDepth;
+        }
+
+        // ワールド座標に戻す
+        player.position =
+            transform.TransformPoint(localPos);
     }
 }
