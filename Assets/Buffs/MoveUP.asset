@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: MoveUP
   m_EditorClassIdentifier: Assembly-CSharp::BuffData
   buffName: "\u79FB\u52D5\u901F\u5EA6UP"
-  description: "\u79FB\u52D5\u901F\u5EA6\u30921\u3064\u306B\u3064\u304D\uFF0B5\uFF05\u3059\u308B"
+  description: "\u79FB\u52D5\u901F\u5EA6\u3092\n1\u3064\u306B\u3064\u304D\uFF0B5\uFF05\u3059\u308B\n"
   buffType: 2
+  objectId: 
