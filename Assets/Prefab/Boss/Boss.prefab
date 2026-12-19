@@ -140,8 +140,7 @@ MonoBehaviour:
   CloneRudder: []
   PatternTime: 4
   PatternIndex: 0
-  MyExp: 0
---- !u!1 &5510370682686147518
+
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -232,3 +231,5 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+=======
+  MyExp: 30

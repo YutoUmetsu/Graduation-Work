@@ -2,48 +2,70 @@ using UnityEngine;
 
 public class Enemy_02 : MonoBehaviour
 {
-    PlayerMove player;
-    PlayerEXP playerEXP;
+    private PlayerMove player;
+    private PlayerEXP playerEXP;
+    private MonsterSpawner monsterSpawner;
 
     private float StanTime;
 
-    [SerializeField]
-    private float AttackChargeTime = 3;
+    [SerializeField] private float AttackChargeTime = 3;
     private float AttackChargeCount = 0;
 
     [Header("HP設定")]
     [SerializeField] private int maxHp = 10;
-    public int HP; // 外部やインスペクター確認用
+    public int HP;
 
-    [SerializeField]
-    private int AttackPow;
+    [SerializeField] private int AttackPow;
 
-    [SerializeField]
-    private float MoveTime = 1;
+    [SerializeField] private float MoveTime = 1;
     private float MoveCount = 0;
 
     private Vector3 PlayerPos;
     private Vector3 MyPos;
 
-    [SerializeField]
-    private int MyEXP;
+    [SerializeField] private int MyEXP;
 
-    void Start()
+    [Header("ボス判定")]
+    [SerializeField] private bool isBossOrHigher = false;
+
+    private bool isDead;
+    private bool isInitialized;
+
+    private int baseMaxHp;
+    private int baseAttackPow;
+
+    private void Start()
     {
-        playerEXP = FindObjectOfType<PlayerEXP>();
-        player = FindObjectOfType<PlayerMove>();
+        playerEXP =
+            FindFirstObjectByType<PlayerEXP>();
+
+        player =
+            FindFirstObjectByType<PlayerMove>();
+
+        monsterSpawner =
+            FindFirstObjectByType<MonsterSpawner>();
+
         MyPos = transform.position;
-        HP = maxHp; // 初期化
+
+        // 初期ステータスを保存
+        baseMaxHp = maxHp;
+        baseAttackPow = AttackPow;
+
+        HP = maxHp;
+        isInitialized = true;
+
+        // 現在の難易度を適用
+        UpgradeDifficulty(
+            EnemyDifficultyManager.StatMultiplier
+        );
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (HP <= 0)
         {
-            Debug.Log("[Enemy_02] 敵が撃破されました！");
-            playerEXP.AddExp(MyEXP);
-            Destroy(gameObject);
+            Die();
+            return;
         }
 
         if (StanTime > 0)
@@ -55,6 +77,7 @@ public class Enemy_02 : MonoBehaviour
         if (AttackChargeCount < AttackChargeTime)
         {
             AttackChargeCount += Time.deltaTime;
+
             if (player != null)
             {
                 PlayerPos = player.transform.position;
@@ -65,10 +88,13 @@ public class Enemy_02 : MonoBehaviour
             if (MoveCount < MoveTime)
             {
                 MoveCount += Time.deltaTime;
-                if (MoveCount > MoveTime)
-                    MoveCount = MoveTime;
+                MoveCount = Mathf.Min(MoveCount, MoveTime);
 
-                transform.position = Vector3.Lerp(MyPos, PlayerPos, MoveCount / MoveTime);
+                transform.position = Vector3.Lerp(
+                    MyPos,
+                    PlayerPos,
+                    MoveCount / MoveTime
+                );
             }
             else
             {
@@ -79,12 +105,39 @@ public class Enemy_02 : MonoBehaviour
         }
     }
 
+    private void Die()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        Debug.Log("[Enemy_02] 敵が撃破されました！");
+
+        if (playerEXP != null)
+        {
+            playerEXP.AddExp(MyEXP);
+        }
+
+        if (!isBossOrHigher && monsterSpawner != null)
+        {
+            monsterSpawner.DecreaseNormalMonsterCount();
+        }
+
+        Destroy(gameObject);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<PlayerHp>().TakeDamage(AttackPow, gameObject);
-            //Playerに毒を付与
+            PlayerHp playerHp =
+                other.GetComponent<PlayerHp>();
+
+            if (playerHp != null)
+            {
+                playerHp.TakeDamage(AttackPow, gameObject);
+            }
         }
         else if (other.CompareTag("Bullet"))
         {
@@ -100,42 +153,73 @@ public class Enemy_02 : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 弾が当たったときの共通ダメージ処理
-    /// </summary>
     private void ProcessHit(GameObject bulletObject)
     {
-        ProjectileDamage projectile = bulletObject.GetComponent<ProjectileDamage>();
-        int damage = 0;
+        if (isDead)
+            return;
+
+        ProjectileDamage projectile =
+            bulletObject.GetComponent<ProjectileDamage>();
+
+        int damage;
 
         if (projectile != null)
         {
-            if (projectile.CanDamage(this.gameObject))
-            {
-                damage = projectile.GetDamage();
-                HP -= damage;
-                Debug.Log($"[Enemy_02 Hit] 弾から {damage} のダメージ！ 残りHP: {HP}");
-            }
+            if (!projectile.CanDamage(gameObject))
+                return;
+
+            damage = projectile.GetDamage();
         }
         else
         {
             damage = 5;
-            HP -= damage;
-            Debug.Log($"[Enemy_02 Hit] フォールバック {damage} ダメージ！ 残りHP: {HP}");
         }
+
+        HP -= damage;
+
+        Debug.Log(
+            $"[Enemy_02] {damage}ダメージ！ 残りHP: {HP}"
+        );
     }
 
-    /// <summary>
-    /// 外部（必殺技や他のスキル）から直接ダメージを与える共通メソッド
-    /// </summary>
     public void TakeDamage(int damage)
     {
+        if (isDead)
+            return;
+
         HP -= damage;
-        Debug.Log($"[Enemy_02 External Damage] 外部から {damage} のダメージ！ 残りHP: {HP}");
+
+        Debug.Log(
+            $"[Enemy_02 External Damage] " +
+            $"{damage}ダメージ！ 残りHP: {HP}"
+        );
     }
 
     public void EnemyStan(float num)
     {
         StanTime = num;
+    }
+
+    // 難易度によるHP・攻撃力強化
+    public void UpgradeDifficulty(float multiplier)
+    {
+        if (!isInitialized || isDead || HP <= 0)
+            return;
+
+        float hpRate = (float)HP / Mathf.Max(1, maxHp);
+
+        maxHp = Mathf.CeilToInt(
+            baseMaxHp * multiplier
+        );
+
+        HP = Mathf.Clamp(
+            Mathf.CeilToInt(maxHp * hpRate),
+            0,
+            maxHp
+        );
+
+        AttackPow = Mathf.CeilToInt(
+            baseAttackPow * multiplier
+        );
     }
 }

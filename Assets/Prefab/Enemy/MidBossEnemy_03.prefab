@@ -131,3 +131,4 @@ MonoBehaviour:
   HP: 10
   AttackPow: 1
   MyExp: 15
+  isBossOrHigher: 1

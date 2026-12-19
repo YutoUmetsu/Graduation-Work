@@ -131,3 +131,4 @@ MonoBehaviour:
   AttackPow: 5
   MoveTime: 1
   MyEXP: 10
+  isBossOrHigher: 1
