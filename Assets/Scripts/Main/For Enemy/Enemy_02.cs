@@ -34,6 +34,14 @@ public class Enemy_02 : MonoBehaviour
     private int baseMaxHp;
     private int baseAttackPow;
 
+    [SerializeField]
+    private int PoisonNum;
+    [SerializeField]
+    private int PoisonInterval;
+    [SerializeField]
+    private int PoisonTime;
+
+
     private void Start()
     {
         playerEXP =
@@ -133,6 +141,11 @@ public class Enemy_02 : MonoBehaviour
         {
             PlayerHp playerHp =
                 other.GetComponent<PlayerHp>();
+
+            Abnormalcondition.PoisonDamegeNum = PoisonNum;
+            Abnormalcondition.PoisonInterval = PoisonInterval;
+            Abnormalcondition.PoisonTime = PoisonTime;
+
 
             if (playerHp != null)
             {
