@@ -137,10 +137,22 @@ public class Enemy_02 : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Bullet"))
+        {
+            ProcessHit(other.gameObject);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Bullet"))
+        {
+            ProcessHit(collision.gameObject);
+        }
+        if (collision.gameObject.CompareTag("Player"))
         {
             PlayerHp playerHp =
-                other.GetComponent<PlayerHp>();
+                collision.gameObject.GetComponent<PlayerHp>();
 
             Abnormalcondition.PoisonDamegeNum = PoisonNum;
             Abnormalcondition.PoisonInterval = PoisonInterval;
@@ -152,17 +164,9 @@ public class Enemy_02 : MonoBehaviour
                 playerHp.TakeDamage(AttackPow, gameObject);
             }
         }
-        else if (other.CompareTag("Bullet"))
+        else if (collision.gameObject.CompareTag("Bullet"))
         {
-            ProcessHit(other.gameObject);
-        }
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Bullet"))
-        {
-            ProcessHit(collision.gameObject);
+            ProcessHit(collision.gameObject.gameObject);
         }
     }
 

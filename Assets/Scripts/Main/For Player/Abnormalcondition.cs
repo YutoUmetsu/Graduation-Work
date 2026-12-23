@@ -11,7 +11,7 @@ public class Abnormalcondition : MonoBehaviour
 
     void Start()
     {
-        player = FindObjectOfType<PlayerHp>();
+        player = GetComponent<PlayerHp>();
     }
 
     // Update is called once per frame
