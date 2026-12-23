@@ -4280,7 +4280,7 @@ GameObject:
   - component: {fileID: 1978767780}
   - component: {fileID: 1978767779}
   - component: {fileID: 1978767783}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4916,6 +4916,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1000680188813228310, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: playerBuffStatus
+      value: 
+      objectReference: {fileID: 48276496176672861}
     - target: {fileID: 1009558486642729748, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4968,6 +4972,10 @@ PrefabInstance:
       propertyPath: requiredExp
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 3034464487956253799, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3186259464450472356, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -5007,6 +5015,14 @@ PrefabInstance:
     - target: {fileID: 6482376761286638227, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
       propertyPath: objectName
       value: Tan1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7300542089843843164, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 505684792}
+    - target: {fileID: 7300542089843843164, guid: 25cf50722dfe5cf4ba04b66000523a3f, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

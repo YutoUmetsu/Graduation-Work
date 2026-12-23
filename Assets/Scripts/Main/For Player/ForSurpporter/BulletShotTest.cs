@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BulletShotTest : MonoBehaviour
 {
@@ -8,11 +9,8 @@ public class BulletShotTest : MonoBehaviour
 
     [Header("発射設定")]
     [SerializeField] private float fireInterval = 1f;
-    [SerializeField] private float searchRange = 20f;
 
-    [Header("敵の設定")]
-    [SerializeField] private string enemyTag = "Enemy";
-
+    [Header("プレイヤーのバフ")]
     [SerializeField]
     private PlayerBuffStatus playerBuffStatus;
 
@@ -27,7 +25,7 @@ public class BulletShotTest : MonoBehaviour
     {
         timer += Time.deltaTime;
 
-        if (timer >= fireInterval)
+        if (timer >= CurrentFireInterval)
         {
             Shoot();
             timer = 0f;
@@ -36,20 +34,53 @@ public class BulletShotTest : MonoBehaviour
 
     void Shoot()
     {
-        // 一番近い敵を探す
-        GameObject nearestEnemy = FindNearestEnemy();
+        Camera cam = Camera.main;
 
-        // 敵がいなければ撃たない
-        if (nearestEnemy == null)
+        if (cam == null || firePoint == null)
         {
             return;
         }
 
-        // 発射地点から敵への方向を計算
-        Vector3 direction =
-            nearestEnemy.transform.position - firePoint.position;
+        if (Mouse.current == null)
+        {
+            return;
+        }
 
-        // 弾の向きを敵の方向にする
+        // マウス位置を取得
+        Vector2 mousePosition =
+            Mouse.current.position.ReadValue();
+
+        // マウス位置からRayを飛ばす
+        Ray ray = cam.ScreenPointToRay(mousePosition);
+
+        // 地面（Y = 0）との交点を取得
+        Plane groundPlane = new Plane(
+            Vector3.up,
+            Vector3.zero
+        );
+
+        if (!groundPlane.Raycast(ray, out float distance))
+        {
+            return;
+        }
+
+        // マウス位置のワールド座標
+        Vector3 targetPosition = ray.GetPoint(distance);
+
+        // 発射地点からマウスへの方向
+        Vector3 direction =
+            targetPosition - firePoint.position;
+
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            return;
+        }
+
+        direction.Normalize();
+
+        // 弾の向きを設定
         Quaternion rotation =
             Quaternion.LookRotation(direction);
 
@@ -59,32 +90,5 @@ public class BulletShotTest : MonoBehaviour
             firePoint.position,
             rotation
         );
-    }
-
-    GameObject FindNearestEnemy()
-    {
-        GameObject[] enemies =
-            GameObject.FindGameObjectsWithTag(enemyTag);
-
-        GameObject nearestEnemy = null;
-
-        float nearestDistance = searchRange;
-
-        foreach (GameObject enemy in enemies)
-        {
-            float distance =
-                Vector3.Distance(
-                    firePoint.position,
-                    enemy.transform.position
-                );
-
-            if (distance < nearestDistance)
-            {
-                nearestDistance = distance;
-                nearestEnemy = enemy;
-            }
-        }
-
-        return nearestEnemy;
     }
 }

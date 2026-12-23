@@ -1,11 +1,13 @@
+
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ShotTrick2nd : MonoBehaviour
 {
     [Header("弾の設定")]
     [SerializeField] private GameObject bulletPrefab1;
-    [SerializeField]private GameObject bulletPrefab2;
+    [SerializeField] private GameObject bulletPrefab2;
     [SerializeField] private GameObject bulletPrefab3;
     [SerializeField] private Transform firePoint;
 
@@ -26,11 +28,11 @@ public class ShotTrick2nd : MonoBehaviour
         playerBuffStatus != null
             ? playerBuffStatus.GetAttackCooldown(fireInterval)
             : fireInterval;
+
     // 検索した敵を保存するList
     public List<GameObject> enemyList = new List<GameObject>();
 
     private float timer;
-
 
     void Update()
     {
@@ -43,18 +45,15 @@ public class ShotTrick2nd : MonoBehaviour
         }
     }
 
+    // 発射処理
     void Shoot()
     {
-        // 一番近い敵を探す
-        GameObject nearestEnemy = FindNearestEnemy();
-
-        // 敵がいなければ撃たない
-        if (nearestEnemy == null)
+        GameObject[] bulletPrefabs =
         {
-            return;
-        }
-
-        GameObject[] bulletPrefabs = { bulletPrefab1, bulletPrefab2, bulletPrefab3 };
+            bulletPrefab1,
+            bulletPrefab2,
+            bulletPrefab3
+        };
 
         GameObject selectedBullet =
             bulletPrefabs[Random.Range(0, bulletPrefabs.Length)];
@@ -64,85 +63,100 @@ public class ShotTrick2nd : MonoBehaviour
             return;
         }
 
-        if (selectedBullet == bulletPrefabs[0] || selectedBullet == bulletPrefabs[1])
+        // 弾1・弾2：マウス方向へ発射
+        if (selectedBullet == bulletPrefabs[0] ||
+            selectedBullet == bulletPrefabs[1])
         {
-            // 発射地点から敵への方向を計算
-            Vector3 direction =
-                nearestEnemy.transform.position - firePoint.position;
+            Vector3 direction = GetMouseDirection();
 
-            // 弾の向きを敵の方向にする
+            if (direction == Vector3.zero)
+            {
+                return;
+            }
+
             Quaternion rotation =
                 Quaternion.LookRotation(direction);
 
-            // 弾を生成
             Instantiate(
-               selectedBullet,
-               firePoint.position,
-               rotation
+                selectedBullet,
+                firePoint.position,
+                rotation
             );
         }
+
+        // 弾3：範囲内の敵の位置に生成
         else if (selectedBullet == bulletPrefabs[2])
         {
             SearchEnemy();
+
             for (int i = 0; i < enemyList.Count; i++)
             {
-                // 弾を生成
+                if (enemyList[i] == null)
+                {
+                    continue;
+                }
+
                 Instantiate(
-                   selectedBullet,
-                   enemyList[i].transform.position,
-                   Quaternion.identity
+                    selectedBullet,
+                    enemyList[i].transform.position,
+                    Quaternion.identity
                 );
             }
-
         }
     }
 
-    GameObject FindNearestEnemy()
+    // マウス方向を取得
+    Vector3 GetMouseDirection()
     {
+        if (Mouse.current == null || Camera.main == null)
+        {
+            return Vector3.zero;
+        }
+
+        // マウスのスクリーン座標
+        Vector2 mousePosition =
+            Mouse.current.position.ReadValue();
+
+        // カメラからRayを飛ばす
+        Ray ray =
+            Camera.main.ScreenPointToRay(mousePosition);
+
+        // 発射地点の高さにある水平面
+        Plane plane =
+            new Plane(Vector3.up, firePoint.position);
+
+        if (plane.Raycast(ray, out float distance))
+        {
+            Vector3 mouseWorldPosition =
+                ray.GetPoint(distance);
+
+            Vector3 direction =
+                mouseWorldPosition - firePoint.position;
+
+            direction.y = 0f;
+
+            return direction.normalized;
+        }
+
+        return Vector3.zero;
+    }
+
+    // 範囲内の敵を検索する関数
+    public void SearchEnemy()
+    {
+        enemyList.Clear();
+
         GameObject[] enemies =
             GameObject.FindGameObjectsWithTag(enemyTag);
-
-        GameObject nearestEnemy = null;
-
-        float nearestDistance = searchRange;
 
         foreach (GameObject enemy in enemies)
         {
             float distance =
                 Vector3.Distance(
-                    firePoint.position,
+                    transform.position,
                     enemy.transform.position
                 );
 
-            if (distance < nearestDistance)
-            {
-                nearestDistance = distance;
-                nearestEnemy = enemy;
-            }
-        }
-
-        return nearestEnemy;
-    }
-
-    // 敵を検索する関数
-    public void SearchEnemy()
-    {
-        // Listを初期化
-        enemyList.Clear();
-
-        // シーン内のEnemyタグを持つオブジェクトを取得
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag(enemyTag);
-
-        // 敵を1体ずつ確認
-        foreach (GameObject enemy in enemies)
-        {
-            // プレイヤーとの距離を計算
-            float distance = Vector3.Distance(
-                transform.position,
-                enemy.transform.position
-            );
-
-            // 半径3m以内ならListに追加
             if (distance <= searchRadius)
             {
                 enemyList.Add(enemy);
@@ -152,3 +166,4 @@ public class ShotTrick2nd : MonoBehaviour
         Debug.Log("サーチした敵の数：" + enemyList.Count);
     }
 }
+

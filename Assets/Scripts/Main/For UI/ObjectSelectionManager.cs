@@ -1,6 +1,7 @@
 
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ObjectSelectionManager : MonoBehaviour
 {
@@ -45,6 +46,9 @@ public class ObjectSelectionManager : MonoBehaviour
             UpdateObjectList();
             sphereImageSetup.SetImage();
         }
+
+        // キーボード操作
+        KeyboardSelect();
     }
 
     // オブジェクト一覧を更新
@@ -82,6 +86,57 @@ public class ObjectSelectionManager : MonoBehaviour
         {
             SelectObject(objectList[0]);
         }
+    }
+
+    // キーボードによる選択
+    private void KeyboardSelect()
+    {
+        // キーボードが接続されていない場合
+        if (Keyboard.current == null)
+            return;
+
+        // 1キー：リストの1つ上
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        {
+            MoveSelection(-1);
+        }
+
+        // 2キー：リストの1つ下
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        {
+            MoveSelection(1);
+        }
+    }
+
+
+    // 選択位置を変更
+    private void MoveSelection(int direction)
+    {
+        if (objectList.Count == 0)
+            return;
+
+        int currentIndex = objectList.IndexOf(SelectedObject);
+
+        // 何も選択されていない場合
+        if (currentIndex == -1)
+        {
+            currentIndex = direction < 0
+                ? objectList.Count - 1
+                : 0;
+        }
+        else
+        {
+            currentIndex += direction;
+
+            // リストの範囲外ならループ
+            if (currentIndex < 0)
+                currentIndex = objectList.Count - 1;
+
+            if (currentIndex >= objectList.Count)
+                currentIndex = 0;
+        }
+
+        SelectObject(objectList[currentIndex]);
     }
 
     // オブジェクトを選択
