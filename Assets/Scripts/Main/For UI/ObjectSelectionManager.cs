@@ -44,10 +44,8 @@ public class ObjectSelectionManager : MonoBehaviour
         {
             timer = 0f;
             UpdateObjectList();
-            sphereImageSetup.SetImage();
         }
 
-        // キーボード操作
         KeyboardSelect();
     }
 
@@ -146,6 +144,12 @@ public class ObjectSelectionManager : MonoBehaviour
             return;
 
         SelectedObject = obj;
+
+        // 選択変更時はデフォルト画像に戻す
+        if (sphereImageSetup != null)
+        {
+            sphereImageSetup.SetImage(ObjectImageType.Default);
+        }
 
         Debug.Log("選択されたオブジェクト：" + obj.objectName);
     }

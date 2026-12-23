@@ -18,17 +18,14 @@ public class ObjectSelectionButton : MonoBehaviour
         targetObject = obj;
         manager = selectionManager;
 
-        // Texture2DÇ©ÇÁSpriteÇê∂ê¨
-        if (obj.objectImage != null)
+        Texture2D texture =
+        obj.GetImage(ObjectImageType.Default);
+
+        if (texture != null)
         {
             iconImage.sprite = Sprite.Create(
-                obj.objectImage,
-                new Rect(
-                    0,
-                    0,
-                    obj.objectImage.width,
-                    obj.objectImage.height
-                ),
+                texture,
+                new Rect(0, 0, texture.width, texture.height),
                 new Vector2(0.5f, 0.5f)
             );
         }

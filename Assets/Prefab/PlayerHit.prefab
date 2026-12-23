@@ -156,7 +156,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
   objectName: Atk2
-  objectImage: {fileID: 2800000, guid: f0551cf4c8dab4d43a206a140e90a90b, type: 3}
+  images:
+  - imageType: 0
+    image: {fileID: 2800000, guid: f0551cf4c8dab4d43a206a140e90a90b, type: 3}
+  - imageType: 1
+    image: {fileID: 2800000, guid: b21ce63fc28720f469c0377b5e335226, type: 3}
+  - imageType: 2
+    image: {fileID: 2800000, guid: dc607da577328e142a17c49fe17751b0, type: 3}
 --- !u!1 &2843504600203535639
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,7 +226,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
   objectName: Tri1
-  objectImage: {fileID: 2800000, guid: 47cc1aee684e2c449b1a81e25e7c886d, type: 3}
+  images:
+  - imageType: 0
+    image: {fileID: 2800000, guid: 47cc1aee684e2c449b1a81e25e7c886d, type: 3}
+  - imageType: 1
+    image: {fileID: 2800000, guid: ec09123edf9a4e14db7ca9e1c0ea5742, type: 3}
+  - imageType: 2
+    image: {fileID: 2800000, guid: 5ba8ad29dd85547499fec7aa6112882a, type: 3}
 --- !u!1 &3034464487956253799
 GameObject:
   m_ObjectHideFlags: 0
@@ -286,7 +298,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
   objectName: Tan2
-  objectImage: {fileID: 2800000, guid: 0caba48826a102449bb9c18b21dabc29, type: 3}
+  images:
+  - imageType: 0
+    image: {fileID: 2800000, guid: 0caba48826a102449bb9c18b21dabc29, type: 3}
+  - imageType: 1
+    image: {fileID: 2800000, guid: 7d23dc5b8ef2f4c4ca3510f4285f0dd7, type: 3}
+  - imageType: 2
+    image: {fileID: 2800000, guid: 7ed2d603db34b8044b4e3493d1c8c177, type: 3}
 --- !u!1 &3047870136752248996
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,7 +404,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
   objectName: Tri2
-  objectImage: {fileID: 2800000, guid: 48e9242c7cb58db4fb99dc8dcb06f10b, type: 3}
+  images:
+  - imageType: 0
+    image: {fileID: 2800000, guid: 48e9242c7cb58db4fb99dc8dcb06f10b, type: 3}
+  - imageType: 1
+    image: {fileID: 2800000, guid: 5cee1266041e09046b1001afd46c98d3, type: 3}
+  - imageType: 2
+    image: {fileID: 2800000, guid: e8f97f5b7e1aadc47843de97f266a81c, type: 3}
 --- !u!1 &3413627135546025873
 GameObject:
   m_ObjectHideFlags: 0
@@ -449,7 +473,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
   objectName: Atk1
-  objectImage: {fileID: 2800000, guid: 7074794eca8a98040b7a10e88c17682b, type: 3}
+  images:
+  - imageType: 0
+    image: {fileID: 2800000, guid: 7074794eca8a98040b7a10e88c17682b, type: 3}
+  - imageType: 1
+    image: {fileID: 2800000, guid: 7990b8fdf7308844b8ff13dd618c68eb, type: 3}
+  - imageType: 2
+    image: {fileID: 2800000, guid: caaeb0cdd8d7b5b4c91998cf454cfe7e, type: 3}
 --- !u!1 &3462241265498794875
 GameObject:
   m_ObjectHideFlags: 0
@@ -842,11 +872,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96f2e0a469fd6f0439760ff9dc4cf20d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SphereImageSetup
-  image: {fileID: 0}
   imageSize: {x: 1, y: 1}
   penetrationDepth: 0.05
   imageRotation: 0
-  checkInterval: 0.2
 --- !u!114 &786765793533727922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -968,7 +996,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectableObjectData
   objectName: Tan1
-  objectImage: {fileID: 2800000, guid: c287b02c37947ee44b0a620facbfe734, type: 3}
+  images:
+  - imageType: 0
+    image: {fileID: 2800000, guid: c287b02c37947ee44b0a620facbfe734, type: 3}
+  - imageType: 1
+    image: {fileID: 2800000, guid: 1cebbf1bd3212bd4f8ee2d3dd14239c2, type: 3}
+  - imageType: 2
+    image: {fileID: 2800000, guid: 4b82e26843fb8904eba4e0a70162f951, type: 3}
 --- !u!1 &6166933989443676484
 GameObject:
   m_ObjectHideFlags: 0

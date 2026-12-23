@@ -1,27 +1,21 @@
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(SphereCollider))]
 public class SphereImageSetup : MonoBehaviour
 {
-    [Header("初期イラスト")]
-    [SerializeField] private Sprite image;
-
     [Header("イラストのサイズ")]
     [SerializeField]
-    private Vector2 imageSize =
-        new Vector2(1f, 1f);
+    private Vector2 imageSize = new Vector2(1f, 1f);
 
     [Header("球体へのめり込み量")]
-    [SerializeField] private float penetrationDepth = 0.05f;
+    [SerializeField]
+    private float penetrationDepth = 0.05f;
 
     [Header("イラストの回転")]
-    [SerializeField] private float imageRotation = 0f;
-
-    [Header("監視設定")]
-    [SerializeField] private float checkInterval = 0.2f;
-
-    private float timer;
+    [SerializeField]
+    private float imageRotation = 0f;
 
     private SphereCollider sphere;
     private SpriteRenderer spriteRenderer;
@@ -42,29 +36,58 @@ public class SphereImageSetup : MonoBehaviour
 
         // イラスト表示用オブジェクトを生成
         imageObject = new GameObject("ImageObject");
-
         imageObject.transform.SetParent(transform, false);
 
         spriteRenderer =
             imageObject.AddComponent<SpriteRenderer>();
-
-        // 初期イラストを設定
-        SetImage();
     }
 
-    // イラストを変更する関数
-    public void SetImage()
+    private void Update()
+    {
+        UpdateImageDirection();
+    }
+
+    // マウスの位置によって画像を反転
+    private void UpdateImageDirection()
+    {
+        if (Mouse.current == null || Camera.main == null)
+            return;
+
+        // マウスのスクリーン座標
+        Vector2 mousePosition =
+            Mouse.current.position.ReadValue();
+
+        // Sphereのスクリーン座標
+        Vector3 sphereScreenPosition =
+            Camera.main.WorldToScreenPoint(transform.position);
+
+        // 左右判定
+        bool mouseRight =
+            mousePosition.x > sphereScreenPosition.x;
+
+        // 右なら反転、左なら通常
+        spriteRenderer.flipX = mouseRight;
+    }
+
+    // enumで画像を指定して変更
+    public void SetImage(
+        ObjectImageType imageType = ObjectImageType.Default)
     {
         if (ObjectSelectionManager.SelectedObject == null)
             return;
 
         Texture2D texture =
-            ObjectSelectionManager.SelectedObject.objectImage;
+            ObjectSelectionManager.SelectedObject.GetImage(imageType);
 
         if (texture == null)
+        {
+            Debug.LogWarning(
+                "指定された画像が登録されていません：" + imageType
+            );
             return;
+        }
 
-        // 同じ画像なら何もしない
+        // 同じ画像なら変更しない
         if (currentTexture == texture)
             return;
 
@@ -90,7 +113,7 @@ public class SphereImageSetup : MonoBehaviour
 
         imageObject.transform.localPosition =
             center + Vector3.up * (sphere.radius - depth);
-       
+
         imageObject.transform.localRotation =
             Quaternion.Euler(90f, imageRotation, 0f);
 
@@ -103,4 +126,3 @@ public class SphereImageSetup : MonoBehaviour
         );
     }
 }
-
