@@ -224,3 +224,6 @@ MonoBehaviour:
   MoveTime: 1
   MyEXP: 10
   isBossOrHigher: 1
+  PoisonNum: 3
+  PoisonInterval: 1
+  PoisonTime: 10
