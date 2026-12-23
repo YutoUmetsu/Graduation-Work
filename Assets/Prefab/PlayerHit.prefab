@@ -435,8 +435,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 2504781191017201856, guid: 0e25ba589df534c4e9cffdc4dda5e282, type: 3}
   firePoint: {fileID: 1009558486642729748}
   fireInterval: 1
-  searchRange: 20
-  enemyTag: Enemy
   playerBuffStatus: {fileID: 0}
 --- !u!114 &6363657076230921724
 MonoBehaviour:
@@ -536,6 +534,7 @@ GameObject:
   - component: {fileID: 7859080488839128850}
   - component: {fileID: 1656587629081212920}
   - component: {fileID: 3815469372374728136}
+  - component: {fileID: 786765793533727922}
   m_Layer: 0
   m_Name: PlayerHit
   m_TagString: Player
@@ -659,6 +658,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveTest
   moveSpeed: 5
+  mainCamera: {fileID: 0}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  stopDistance: 0.1
 --- !u!114 &2046893094220785756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -842,6 +846,19 @@ MonoBehaviour:
   imageSize: {x: 1, y: 1}
   penetrationDepth: 0.05
   imageRotation: 0
+  checkInterval: 0.2
+--- !u!114 &786765793533727922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4331135564883177289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c41010f69bc4bc4d89321d6e304cb55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Abnormalcondition
 --- !u!1 &5123263584818123272
 GameObject:
   m_ObjectHideFlags: 0
@@ -937,7 +954,6 @@ MonoBehaviour:
   firePoint: {fileID: 550974118560288481}
   fireInterval: 5
   searchRange: 10
-  enemyTag: Enemy
   playerBuffStatus: {fileID: 0}
 --- !u!114 &6482376761286638227
 MonoBehaviour:
