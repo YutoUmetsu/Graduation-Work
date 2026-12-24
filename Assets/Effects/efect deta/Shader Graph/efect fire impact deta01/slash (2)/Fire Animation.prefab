@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &401002158517891120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6282462748696324509}
+  - component: {fileID: 149065789970753737}
+  m_Layer: 0
+  m_Name: Fire Animation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6282462748696324509
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401002158517891120}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.60761, y: 0, z: 1.1957}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!320 &149065789970753737
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401002158517891120}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 7f305ede70f192a4bbb98114fdd971e8, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: -4001810601276018703, guid: 7f305ede70f192a4bbb98114fdd971e8, type: 2}
+    value: {fileID: 0}
+  m_ExposedReferences:
+    m_References:
+    - c80a858a18058024db7ed7825ba09ba9: {fileID: 0}
+    - 9a684d42b3affdb4988ad473ed686e7b: {fileID: 0}
+    - 21a36393efc8c85469d4c5496bcc5132: {fileID: 0}
+    - ccde362a4d8324f499eee8696a9b27dd: {fileID: 0}
+    - f85a76f4af8951a479cab320a6ee0a6b: {fileID: 0}
+    - c12fdbb832115614d9d2c19b8ac19860: {fileID: 0}
+    - dc63505fee3fb824ca4b2dd4f23cf952: {fileID: 0}
+    - 539ab96b008813245a25c315b403a8f2: {fileID: 0}
+    - e2f4e7bb0f1663e48bfb4bb74bb5b176: {fileID: 0}
+    - c25a8fdde7862b843ae8d365e867b478: {fileID: 0}
+    - b3004c8d41f006345a77094d07a06d58: {fileID: 0}
