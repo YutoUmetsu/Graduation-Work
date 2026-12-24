@@ -45,6 +45,8 @@ public class Tutoreal : MonoBehaviour
 
     public static void TaskCheck(int num)
     {
-       FindObjectOfType<Tutoreal>().TaskCheckers[num] = true;
+        Tutoreal tutoreal = FindObjectOfType<Tutoreal>();
+        if(tutoreal != null)
+       tutoreal.TaskCheckers[num] = true;
     }
 }
