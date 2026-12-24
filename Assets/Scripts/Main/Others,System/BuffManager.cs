@@ -216,6 +216,7 @@ public class BuffManager : MonoBehaviour
         buffStatusUI.UpdateBuff(buff.buffType);
 
         Debug.Log("バフ取得：" + buff.buffName);
+        //Tutoreal.TaskCheck(2); //チュートリアル用
 
         // HPバフ
         if (buff.buffType == BuffType.MaxHP)
@@ -239,6 +240,7 @@ public class BuffManager : MonoBehaviour
         if (buff.buffType == BuffType.Object)
         {
             if (!TryActivateRandomObjectA(buff))
+                //Tutorial.TaskCheck(4)//チュートリアル用
                 return;
         }
 
