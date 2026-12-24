@@ -50,7 +50,7 @@ public class PlayerMove : MonoBehaviour
 
         // マウスクリック判定
         if (Mouse.current != null &&
-            Mouse.current.leftButton.wasPressedThisFrame)
+            Mouse.current.rightButton.wasPressedThisFrame)
         {
             SetMouseTarget();
         }
