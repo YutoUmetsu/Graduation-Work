@@ -10,6 +10,8 @@ public class Boss_01 : MonoBehaviour
     [SerializeField]
     private GameObject Tentacle;
 
+    private int TentacleNum = 2;
+
     [SerializeField]
     private GameObject Prediction;
 
@@ -20,7 +22,8 @@ public class Boss_01 : MonoBehaviour
     [SerializeField]
     private List<GameObject> CloneAnchors = new List<GameObject>();
 
-
+    [SerializeField]
+    private GameObject RoteObject;
 
     [SerializeField]
     private GameObject RudderObject;
@@ -29,8 +32,6 @@ public class Boss_01 : MonoBehaviour
 
     [SerializeField]
     private List<GameObject> CloneRudder = new List<GameObject>();
-
-
 
 
     MeshRenderer Mes;
@@ -58,11 +59,12 @@ public class Boss_01 : MonoBehaviour
         PatternCount -= Time.deltaTime;
         if (PatternCount < 0)
         {
+            PatternIndex = Random.Range(0, 3);
             PatternCount = PatternTime;
             switch (PatternIndex)
             {
                 case 0:
-                    Tentacle4Attack();
+                    StartCoroutine(Tentacle4Attack());
                     break;
                 case 1:
                         StartCoroutine(AnchorShot());
@@ -93,16 +95,28 @@ public class Boss_01 : MonoBehaviour
         }
     }
 
-    void Tentacle4Attack()
+    IEnumerator Tentacle4Attack()
     {
         Instantiate(Tentacle, player.transform.position, Quaternion.identity);
         Instantiate(Tentacle, player.transform.position + Vector3.forward * 3, Quaternion.identity);
         Instantiate(Tentacle, player.transform.position + Vector3.right * 2 + Vector3.back * 2, Quaternion.identity);
         Instantiate(Tentacle, player.transform.position + Vector3.left * 2 + Vector3.back * 2, Quaternion.identity);
+
+        yield return new WaitForSeconds(3f);
+        if(TentacleNum > 0)
+        {
+            TentacleNum--;
+            StartCoroutine(Tentacle4Attack());
+        }
+        else
+        {
+            TentacleNum = 2;
+        }
     }
 
     IEnumerator AnchorShot()
     {
+
         Prediction.SetActive(true);
         yield return new WaitForSeconds(2f);
 
@@ -110,7 +124,7 @@ public class Boss_01 : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             GameObject tmp = Instantiate(AnchorObject, transform.position, transform.rotation * Quaternion.Euler(0, 45 + (90 * i), 0));
-            tmp.transform.parent = transform;
+            tmp.transform.parent = RoteObject.transform;
             CloneAnchors.Add(tmp);
         }
         yield return new WaitForSeconds(5f);
@@ -124,11 +138,12 @@ public class Boss_01 : MonoBehaviour
         while (count < step)
         {
             count += Time.deltaTime / step;
-            transform.rotation = Quaternion.Euler(0, 360 * count, 0);
+            RoteObject.transform.rotation = Quaternion.Euler(0, 360 * count, 0);
             yield return null;
         }
         AnchorReverse = false;
         CloneAnchors.Clear();
+        RoteObject.transform.rotation = Quaternion.identity;
 
     }
     IEnumerator RudderShot()
@@ -136,7 +151,7 @@ public class Boss_01 : MonoBehaviour
         for (int i = 0; i < 6; i++)
         {
             GameObject tmp = Instantiate(RudderObject, transform.position, transform.rotation * Quaternion.Euler(0, 60 * i, 0));
-            tmp.transform.parent = transform;
+            tmp.transform.parent = RoteObject.transform;
             CloneRudder.Add(tmp);
         }
         yield return new WaitForSeconds(2f);
@@ -150,12 +165,12 @@ public class Boss_01 : MonoBehaviour
         while (count < 10)
         {
             count += Time.deltaTime;
-            transform.rotation *= Quaternion.Euler(0, -360 * Time.deltaTime / step, 0);
+            RoteObject.transform.rotation *= Quaternion.Euler(0, -360 * Time.deltaTime / step, 0);
             yield return null;
         }
         RudderReverse = false;
         CloneAnchors.Clear();
-
+        RoteObject.transform.rotation = Quaternion.identity;
     }
 }
 
