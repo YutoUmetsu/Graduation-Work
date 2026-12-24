@@ -4394,8 +4394,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorArea
   player: {fileID: 2599791462841781266}
-  floorWidth: 10
-  floorDepth: 10
+  loopWidth: 7
+  loopDepth: 7
+  loopCenter: {x: 0, y: 0, z: 0}
 --- !u!1 &1993526886
 GameObject:
   m_ObjectHideFlags: 0
