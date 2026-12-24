@@ -11,6 +11,6 @@ public class CameraTestMove : MonoBehaviour
     void Update()
     {
         // ˆÚ“®
-        transform.position = new Vector3(player.transform.position.x,myPos.y, player.transform.position.z);
+        transform.position = new Vector3(player.transform.position.x,myPos.y, player.transform.position.z-4);
     }
 }
